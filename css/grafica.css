@@ -1,0 +1,52 @@
+/* =====================================================
+   GRAFICA – stile aggiuntivo (si carica dopo style.css)
+   Pannello Entità, carte in mano, log, pallini colore.
+   ===================================================== */
+
+/* ---- Pannello Entità ---- */
+.entity-panel { background: #132337; border: 1px solid #2A3A4A; border-radius: 12px; padding: 10px 12px; margin: 8px 10px; }
+.entity-panel.active-turn { border-color: #64FFDA; box-shadow: 0 0 0 1px rgba(100,255,218,0.3); }
+.entity-panel:has(.entity-name.fallen) { opacity: 0.55; }
+.entity-name { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.9rem; color: #E8E0D5; }
+.entity-name.fallen { color: #9AA5B1; }
+.entity-name .emb { flex: 0 0 auto; display: block; }
+.entity-stats { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 0.78rem; color: #9AA5B1; }
+.entity-bar { height: 4px; background: #0a1628; border-radius: 2px; margin-top: 8px; }
+.entity-bar i { display: block; height: 4px; background: #64FFDA; border-radius: 2px; }
+.entity-power { margin-top: 6px; font-size: 0.72rem; color: #9AA5B1; font-style: italic; }
+.entity-passives { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
+.passive-line { font-size: 0.72rem; color: #B8C4CF; background: rgba(100,255,218,0.07); border-radius: 6px; padding: 2px 6px; }
+
+/* ---- Pallini colore delle carte ---- */
+.color-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; border: 1px solid rgba(255,255,255,0.35); }
+.color-white { background: #ECEFF1; }
+.color-red { background: #EF5350; }
+.color-black { background: #7E57C2; }
+.color-blue { background: #42A5F5; }
+.color-green { background: #66BB6A; }
+.color-yellow { background: #FFD54F; }
+
+/* ---- Carte in mano: banda del tipo in alto ---- */
+.hand-card:not(.hand-card-artifact) { display: flex; flex-direction: column; justify-content: flex-start; gap: 0; padding: 0; overflow: hidden; border-radius: 12px; background: #132337; }
+.hand-card:not(.hand-card-artifact) > .meta:nth-child(2) { order: -1; padding: 5px 8px; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; background: #546E7A; color: #10161c; }
+.hand-card[data-type="mostro"] > .meta:nth-child(2) { background: #64FFDA; }
+.hand-card[data-type="mostrissimo"] > .meta:nth-child(2) { background: #FF8A65; }
+.hand-card[data-type="maledizione"] > .meta:nth-child(2) { background: #CE93D8; }
+.hand-card[data-type="trappola"] > .meta:nth-child(2) { background: #FFB74D; }
+.hand-card:not(.hand-card-artifact) > .name { padding: 8px 8px 2px; display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.78rem; line-height: 1.2; color: #E8E0D5; }
+.hand-card:not(.hand-card-artifact) > .meta:nth-child(3) { padding: 0 8px 8px; font-size: 0.68rem !important; color: #9AA5B1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.hand-card.selected { border-color: #FFD54F; box-shadow: 0 0 0 2px rgba(255,213,79,0.5); }
+#mostrissimi-panel .hand-card { width: auto; min-height: 0; }
+
+@media (min-width: 901px) {
+  .game-hand { max-height: none; min-height: 156px; padding: 14px 14px 10px; gap: 12px; }
+  .game-hand .hand-card:not(.hand-card-artifact) { width: 118px; min-height: 134px; }
+}
+
+/* ---- Log di gioco ---- */
+.log-entry { position: relative; padding: 6px 0 6px 14px; border-bottom: 1px solid #1d2f44; font-size: 0.8rem; line-height: 1.45; color: #E8E0D5; }
+.log-entry::before { content: ""; position: absolute; left: 0; top: 11px; width: 7px; height: 7px; border-radius: 50%; background: #546E7A; }
+.log-entry.important { color: #FFD54F; }
+.log-entry[data-k="dmg"]::before { background: #EF5350; }
+.log-entry[data-k="mana"]::before { background: #42A5F5; }
+.log-entry[data-k="evt"]::before { background: #FFD54F; }
