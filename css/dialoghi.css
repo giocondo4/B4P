@@ -1,0 +1,18 @@
+/* Avvisi brevi non bloccanti e righe di cronaca nascoste */
+#toast-layer { position: fixed; top: 96px; left: 50%; transform: translateX(-50%); z-index: 2400; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+.toast { max-width: 560px; padding: 8px 18px; text-align: center; font: 600 14px Inter, sans-serif; color: #3b2a12; background: linear-gradient(#ecdcaa, #d3bd7e); border: 2px solid #8a6a2a; border-radius: 6px; box-shadow: 0 6px 16px rgba(0,0,0,.55); opacity: 0; transform: translateY(-6px); transition: opacity .2s, transform .2s; }
+.toast.show { opacity: 1; transform: none; }
+.toast.warn { border-color: #a02a22; color: #6a1010; }
+.lg-hide { display: none !important; }
+
+/* Finestre di scelta create dal codice con colori fissi: stile papiro */
+div[style*="background:#1B2838"] { background: linear-gradient(#ecdcaa, #d3bd7e) !important; color: #3b2a12 !important; border-color: #8a6a2a !important; border-radius: 6px !important; box-shadow: 0 10px 30px rgba(0,0,0,.7), inset 0 0 40px rgba(120,80,20,.3); }
+div[style*="background:#1B2838"][style*="#EF5350"] { border-color: #a02a22 !important; }
+div[style*="background:#1B2838"] [style*="color:#64FFDA"], div[style*="background:#1B2838"] [style*="color:#EF5350"] { color: #6a1010 !important; font-family: Cinzel, serif; }
+div[style*="background:#1B2838"] strong { color: #3b2a12 !important; }
+
+/* Avviso al posto della finestra del browser */
+#notice-overlay { position: fixed; inset: 0; z-index: 100000; background: rgba(5,3,8,.75); display: flex; align-items: center; justify-content: center; }
+#notice-overlay .notice-box { width: min(420px, 90%); padding: 22px 24px; text-align: center; color: #3b2a12; background: linear-gradient(#ecdcaa, #d3bd7e); border: 2px solid #8a6a2a; border-radius: 6px; box-shadow: 0 12px 34px rgba(0,0,0,.75), inset 0 0 40px rgba(120,80,20,.3); }
+#notice-overlay .notice-title { font: 800 18px Cinzel, serif; color: #6a1010; margin-bottom: 10px; }
+#notice-overlay .notice-text { font: 15px/1.5 Inter, sans-serif; margin-bottom: 16px; }
