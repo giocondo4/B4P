@@ -19,7 +19,7 @@
 
   // ---- Classificazione dei messaggi di cronaca ----
   var RE = {
-    tech: /^\[AI\]|=== PARTITA|^Primo giocatore|\u2014 mano: \d+ carte|sta pensando|_finishDraft|effetto parziale|Evento non gestito|Uscita sconosciuta|In attesa di trappola|Artefatto assente sul campo: conferma|Cella speciale sbloccata|\(path \d|timeout IA|Scelta evento non valida/i,
+    tech: /^\[AI\]|=== PARTITA|^Primo giocatore|\u2014 mano: \d+ carte|sta pensando|_finishDraft|effetto parziale|Evento non gestito|Uscita sconosciuta|In attesa di trappola|manaSx=|^\[CADUTO\]|Artefatto assente sul campo: conferma|Cella speciale sbloccata|\(path \d|timeout IA|Scelta evento non valida/i,
     draft: /colore principale|ha scelto la bustina|sceglie il colore|^Giro \d del draft|Draft stile 7|^Draft terminato/i,
     turn: /^--- Turno \d+/,
     endturn: /termina il turno\.?$/,
@@ -99,6 +99,20 @@
   }
   window.__dlTest = { classify: classify, popupVerdict: popupVerdict, logHide: logHide };
 
+  // ---- Testi piu' chiari (solo per cio' che riguarda il giocatore) ----
+  function friendly(txt) {
+    var h = human(), m;
+    if (h && h.name && txt.indexOf(h.name) === 0) {
+      if ((m = /^.+?: tempio occupato da (.+?) con Artefatto \u2014 Spirito non evocato$/.exec(txt))) return "Il tuo tempio \u00e8 occupato da " + m[1] + " con l'Artefatto: lo Spirito del Tempio non compare.";
+      if ((m = /^.+?: tempio occupato da (.+?) \(potenza (\d+)\) \u2192 sostituito dallo Spirito$/.exec(txt))) return m[1] + " (potenza " + m[2] + ") lascia il tuo tempio: al suo posto compare lo Spirito del Tempio.";
+      if ((m = /^.+?: tempio occupato da (.+?) pi\u00f9 forte \(potenza (\d+)\) \u2014 Spirito non evocato$/.exec(txt))) return m[1] + " sul tuo tempio \u00e8 pi\u00f9 forte (potenza " + m[2] + "): lo Spirito non compare.";
+      if (/^.+? riceve Spirito del Tempio \(1\/1\) sul tempio\.$/.test(txt)) return "Ricevi lo Spirito del Tempio (1/1) sul tuo tempio.";
+      if ((m = /^.+? mantiene (\S+) sul tempio \u2014 Spirito non evocato$/.exec(txt))) return "Mantieni la creatura sul tuo tempio (potenza " + m[1] + "): lo Spirito non compare.";
+    }
+    return txt.replace(/^--- (.*) ---$/, "$1").replace(/\s*manaSx=\d+/g, "").replace(/\s*\(v\d+\)/g, "");
+  }
+  window.__dlTest.friendly = friendly;
+
   // ---- Avvisi brevi (non bloccanti) ----
   var lastToast = { t: "", at: 0 };
   function toast(text, warn) {
@@ -170,7 +184,7 @@
       var m = PREFIX.exec(raw);
       var txt = raw.replace(PREFIX, "");
       if (dbg) { el.textContent = raw; el.classList.remove("lg-hide"); return; }
-      el.textContent = (m ? "T" + m[1] + " \u00b7 " : "") + txt;
+      el.textContent = (m ? "T" + m[1] + " \u00b7 " : "") + friendly(txt);
       el.classList.toggle("lg-hide", logHide(txt));
     });
   }
@@ -208,6 +222,32 @@
     });
     mo.observe(document.body, { childList: true });
   }
+
+  // ---- Avvisi del browser sostituiti da una finestra del gioco ----
+  function closeNotice() { var o = document.getElementById("notice-overlay"); if (o) o.remove(); }
+  function showNotice(msg) {
+    closeNotice();
+    var o = document.createElement("div");
+    o.id = "notice-overlay";
+    var box = document.createElement("div");
+    box.className = "notice-box";
+    var t = document.createElement("div");
+    t.className = "notice-title";
+    t.textContent = "Avviso";
+    var p = document.createElement("div");
+    p.className = "notice-text";
+    p.textContent = String(msg);
+    var b = document.createElement("button");
+    b.className = "btn btn-primary";
+    b.textContent = "Ok";
+    b.onclick = closeNotice;
+    box.appendChild(t); box.appendChild(p); box.appendChild(b);
+    o.appendChild(box);
+    o.addEventListener("click", function (e) { if (e.target === o) closeNotice(); });
+    document.body.appendChild(o);
+  }
+  window.alert = function (msg) { showNotice(msg); };
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeNotice(); });
 
   function init() { watchLog(); watchSettings(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
