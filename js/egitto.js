@@ -7,7 +7,7 @@
   "use strict";
   var MR = window.MapRenderer;
   var EM = window.PENUMBRA_EMBLEMS || {};
-  var EXT_W = 536, EXT_H = 564;            // ingombro reale della mappa (px a size 28, scala 1)
+  var EXT_W = 630, EXT_H = 564;            // ingombro reale della mappa (px a size 28, scala 1)
   var STAGE_W = 1366, STAGE_H = 768;
   var root = document.documentElement;
   var stageOn = false;
@@ -25,6 +25,8 @@
     var changed = on !== stageOn;
     stageOn = on;
     root.classList.toggle("stage-on", on);
+    root.classList.toggle("mobile-on", !on);
+    if (changed) { closeDrawers(); }
     if (changed) applyLayout();
     recenterSoon();
   }
@@ -100,6 +102,7 @@
     }, 220);
   }
   var origRender = MR.render;
+  var fixFrame = 0;
   MR.render = function () {
     if (!this.canvas || !this.ctx) return origRender.call(this);
     clampPan.call(this);
@@ -108,6 +111,12 @@
     try { origRender.call(this); } finally { this.ctx = real; }
     updateZoomUi();
     drawMini();
+    // Se il riquadro cambia subito dopo il disegno (pannelli ricreati dal gioco), ridisegna
+    cancelAnimationFrame(fixFrame);
+    fixFrame = requestAnimationFrame(function () {
+      var r = MR.canvas.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+      if (r.height && (Math.abs(MR.canvas.width - r.width * d) > 2 || Math.abs(MR.canvas.height - r.height * d) > 2)) MR.render();
+    });
   };
 
   // ---- Interfaccia zoom + minimappa ----
@@ -124,6 +133,13 @@
     var mini = document.createElement("canvas");
     mini.id = "minimap"; mini.width = 132; mini.height = 138;
     panel.appendChild(mini);
+    var ol = document.createElement("button");
+    ol.id = "open-left"; ol.type = "button"; ol.className = "btn open-drawer"; ol.textContent = "\u25B6 Anteprima";
+    ol.addEventListener("click", function () { openDrawer("left"); });
+    var orr = document.createElement("button");
+    orr.id = "open-right"; orr.type = "button"; orr.className = "btn open-drawer"; orr.textContent = "Cronaca \u25C0";
+    orr.addEventListener("click", function () { openDrawer("right"); });
+    panel.appendChild(ol); panel.appendChild(orr);
     document.getElementById("zoom-in").addEventListener("click", function () { zoomCenter(1.25); });
     document.getElementById("zoom-out").addEventListener("click", function () { zoomCenter(1 / 1.25); });
     document.getElementById("zoom-range").addEventListener("input", function (e) {
@@ -204,16 +220,9 @@
     var log = document.getElementById("panel-log"), pool = document.getElementById("mostrissimi-panel");
     if (!layout || !center || !hand || !bar) return;
     var logSec = document.getElementById("log-section"), poolSec = document.getElementById("pool-section");
-    if (stageOn) {
-      layout.appendChild(hand); layout.appendChild(bar);
-      if (logSec && log) logSec.appendChild(log);
-      if (poolSec && pool) poolSec.appendChild(pool);
-    } else {
-      center.appendChild(hand); center.appendChild(bar);
-      if (log) layout.appendChild(log);
-      var ent = document.getElementById("panel-entities");
-      if (ent && pool) ent.appendChild(pool);
-    }
+    layout.appendChild(hand); layout.appendChild(bar);
+    if (logSec && log) logSec.appendChild(log);
+    if (poolSec && pool) poolSec.appendChild(pool);
     if (MR.canvas) requestAnimationFrame(function () { MR.center(); MR.render(); });
   }
 
@@ -230,6 +239,10 @@
     right.innerHTML = '<div class="side-head"><button class="side-toggle" id="right-toggle" type="button" aria-label="Apri o chiudi il pannello">\u25B6</button><span class="side-title">CRONACA</span></div>' +
       '<div class="side-body"><div id="log-section" title="Clic per ingrandire"></div><div class="side-sub">MOSTRISSIMI</div><div id="pool-section" title="Clic per ingrandire"></div></div>';
     layout.appendChild(left); layout.appendChild(right);
+    var bd = document.createElement("div");
+    bd.id = "drawer-backdrop";
+    bd.addEventListener("click", closeDrawers);
+    layout.appendChild(bd);
     document.getElementById("left-toggle").addEventListener("click", function () { togglePanel("left"); });
     document.getElementById("right-toggle").addEventListener("click", function () { togglePanel("right"); });
     document.getElementById("log-section").addEventListener("click", function () { openFs("CRONACA", logHtml()); });
@@ -239,7 +252,18 @@
     });
     renderPreview();
   }
+  function closeDrawers() {
+    var layout = document.querySelector("#screen-game .game-layout");
+    if (layout) layout.classList.remove("drawer-left-open", "drawer-right-open");
+  }
+  function openDrawer(side) {
+    var layout = document.querySelector("#screen-game .game-layout");
+    if (!layout) return;
+    closeDrawers();
+    layout.classList.add("drawer-" + side + "-open");
+  }
   function togglePanel(side) {
+    if (!stageOn) { closeDrawers(); return; }
     var layout = document.querySelector("#screen-game .game-layout");
     var cls = side + "-collapsed";
     layout.classList.toggle(cls);
@@ -347,8 +371,13 @@
 
   // ---- Mano: sovrapposizione automatica in base al numero di carte ----
   function fitHand(hand) {
-    if (!stageOn) { hand.style.removeProperty("--ov"); return; }
     var cards = hand.querySelectorAll(".hand-card:not(.hand-card-artifact)");
+    cards.forEach(function (c) {
+      if (c.getAttribute("data-cost")) return;
+      var m = /Costo\s+(\d+)/i.exec(c.textContent || "");
+      if (m) c.setAttribute("data-cost", m[1]);
+    });
+    if (!stageOn) { hand.style.removeProperty("--ov"); return; }
     var n = cards.length;
     var art = hand.querySelector(".hand-card-artifact");
     var avail = hand.clientWidth - 142 - 200 - (art ? 70 : 0);
@@ -356,11 +385,6 @@
     var ov = 0;
     if (n > 1 && n * cw > avail) ov = (n * cw - avail) / (n - 1);
     hand.style.setProperty("--ov", Math.min(ov, cw - 30).toFixed(1) + "px");
-    cards.forEach(function (c) {
-      if (c.getAttribute("data-cost")) return;
-      var m = /Costo\s+(\d+)/i.exec(c.textContent || "");
-      if (m) c.setAttribute("data-cost", m[1]);
-    });
   }
 
   // ---- Zone dei giocatori: ritratto con mummia + stemma ----
@@ -408,6 +432,7 @@
     buildMapUi();
     buildPanels();
     stageUpdate();
+    applyLayout();
     window.addEventListener("resize", stageUpdate);
     window.addEventListener("orientationchange", function () { setTimeout(stageUpdate, 200); });
     wireHover("game-hand");
