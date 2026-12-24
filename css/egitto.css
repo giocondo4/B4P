@@ -206,10 +206,75 @@ html.stage-on #right-panel #mostrissimi-panel .hand-card { width: auto; margin: 
 #fs-overlay .fs-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
 #fs-overlay .hand-card { width: auto !important; min-height: 0 !important; margin: 0 !important; font-size: 1rem; }
 
-/* telefoni e schermi non larghi: layout storico con i soli colori nuovi */
-html:not(.stage-on) #zoom-ui { top: 10px; bottom: auto; right: 8px; flex-direction: row; width: auto; padding: 4px 8px; }
-html:not(.stage-on) #zoom-range { writing-mode: horizontal-tb; direction: ltr; width: 90px; height: 20px; }
-html:not(.stage-on) #minimap { display: none !important; }
+/* =====================================================
+   TELEFONI E SCHERMI VERTICALI: solo la colonna centrale,
+   anteprima e cronaca si aprono come cassetti con un tocco
+   ===================================================== */
+html.mobile-on .game-mobile-tabs { display: none !important; }
+html.mobile-on .game-sidebar, html.mobile-on #panel-entities { display: contents !important; }
+html.mobile-on .game-sidebar .sidebar-title { display: none; }
+html.mobile-on #screen-game { padding: 0; }
+html.mobile-on .game-layout { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; height: 100%; width: 100%; background: radial-gradient(ellipse at 50% 45%, #2a1f35 0%, #100b17 65%, #05030a 100%); }
+html.mobile-on #entities-panel { grid-row: 1; grid-column: 1; display: flex; gap: 5px; padding: 6px 50px 3px 6px; min-width: 0; }
+html.mobile-on .entity-panel[data-seat="top"] { flex: 1 1 0; min-width: 0; margin: 0; padding: 4px 6px; display: grid; grid-template-columns: auto 1fr; grid-template-areas: "p n" "p s"; column-gap: 6px; align-items: center; border-radius: 8px; }
+html.mobile-on .entity-panel[data-seat="top"] .portrait { grid-area: p; width: 28px; height: 34px; margin: 0; }
+html.mobile-on .entity-panel[data-seat="top"] .portrait .badge { right: -6px; bottom: -6px; }
+html.mobile-on .entity-panel[data-seat="top"] .portrait .badge svg { width: 14px; height: 14px; }
+html.mobile-on .entity-panel[data-seat="top"] .entity-name { grid-area: n; justify-content: flex-start; font-size: .7rem; min-width: 0; overflow: hidden; }
+html.mobile-on .entity-panel[data-seat="top"] .entity-stats { grid-area: s; justify-content: flex-start; margin: 0; gap: 0 5px; font-size: .62rem; flex-wrap: nowrap; }
+html.mobile-on .entity-panel[data-seat="top"] .entity-bar, html.mobile-on .entity-panel[data-seat="top"] .entity-power, html.mobile-on .entity-panel[data-seat="top"] .entity-passives { display: none; }
+html.mobile-on #panel-map { grid-row: 2; grid-column: 1; position: relative; min-height: 0; margin: 2px 4px; border: 2px solid #9a7a2e; border-radius: 6px; background: #07050a; }
+html.mobile-on #game-hand { grid-row: 3; grid-column: 1; display: flex; align-items: flex-end; gap: 6px; padding: 12px 8px 4px; min-height: 0; max-height: none; overflow-x: auto; overflow-y: hidden; background: transparent; border: none; -webkit-overflow-scrolling: touch; }
+html.mobile-on #game-hand .hand-card:not(.hand-card-artifact) { flex: 0 0 92px; width: 92px; min-height: 124px; margin: 0; }
+html.mobile-on #game-hand .hand-card-artifact { flex: 0 0 64px; width: 64px; min-height: 64px; margin: 0; align-self: center; font-size: .7rem; }
+html.mobile-on #game-hand .hand-card .meta, html.mobile-on #game-hand .hand-card .name { font-size: .68rem !important; }
+html.mobile-on .entity-panel[data-seat="bottom"] { position: absolute; left: 4px; bottom: 4px; z-index: 3; width: calc(100% - 116px); margin: 0; padding: 5px 8px; display: grid; grid-template-columns: auto 1fr; grid-template-areas: "p n" "p s"; column-gap: 8px; align-items: center; overflow: hidden; }
+html.mobile-on .entity-panel[data-seat="bottom"] .portrait { grid-area: p; width: 36px; height: 44px; margin: 0; }
+html.mobile-on .entity-panel[data-seat="bottom"] .portrait .badge svg { width: 18px; height: 18px; }
+html.mobile-on .entity-panel[data-seat="bottom"] .entity-name { grid-area: n; justify-content: flex-start; font-size: .8rem; }
+html.mobile-on .entity-panel[data-seat="bottom"] .entity-stats { grid-area: s; justify-content: flex-start; margin: 0; font-size: .7rem; flex-wrap: nowrap; }
+html.mobile-on .entity-panel[data-seat="bottom"] .entity-bar, html.mobile-on .entity-panel[data-seat="bottom"] .entity-power, html.mobile-on .entity-panel[data-seat="bottom"] .entity-passives, html.mobile-on .entity-panel[data-seat="bottom"] button { display: none; }
+html.mobile-on #game-bottombar { grid-row: 4; grid-column: 1; justify-self: end; align-self: end; width: 104px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; background: transparent; border: none; min-height: 0; }
+html.mobile-on .turn-info { display: none; }
+html.mobile-on .bottombar-actions { flex-direction: column; align-items: center; gap: 2px; }
+html.mobile-on #mana-info { color: #8fd6cf; font-size: .72rem; }
+html.mobile-on #btn-end-turn { width: 76px; height: 76px; border-radius: 50%; padding: 0; background: var(--gold-grad); border: 3px solid #ffe9a0; color: #2a1800; font: 800 13px Cinzel, serif; line-height: 1.1; box-shadow: 0 0 18px rgba(217,169,58,.5), inset 0 -5px 0 rgba(110,60,0,.4); }
+html.mobile-on #btn-end-turn:disabled { filter: grayscale(.65) brightness(.8); box-shadow: none; }
+html.mobile-on #btn-cancel-action { font-size: .7rem; padding: 3px 8px; }
+
+/* controlli sulla mappa */
+html.mobile-on #zoom-ui { top: auto; bottom: 8px; left: 50%; right: auto; transform: translateX(-50%); flex-direction: row; width: auto; padding: 4px 8px; }
+html.mobile-on #zoom-range { writing-mode: horizontal-tb; direction: ltr; width: 96px; height: 20px; }
+html.mobile-on #minimap { display: none !important; }
+.open-drawer { display: none; position: absolute; top: 8px; z-index: 6; padding: 6px 10px; font-size: .72rem; }
+html.mobile-on .open-drawer { display: block; }
+html.mobile-on #open-left { left: 8px; }
+html.mobile-on #open-right { right: 8px; }
+
+/* cassetti laterali */
+html.mobile-on .side-panel { display: flex; position: fixed; top: 0; bottom: 0; width: min(86vw, 360px); z-index: 2600; margin: 0; border-radius: 0; flex-direction: column; transition: transform .22s ease; overflow: hidden; background: linear-gradient(#1b1622, #100c16); border: 2px solid #9a7a2e; }
+html.mobile-on #left-panel { left: 0; transform: translateX(-105%); }
+html.mobile-on #right-panel { right: 0; transform: translateX(105%); }
+html.mobile-on .game-layout.drawer-left-open #left-panel, html.mobile-on .game-layout.drawer-right-open #right-panel { transform: none; }
+html.mobile-on .side-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid #3a3340; flex: 0 0 auto; }
+html.mobile-on #drawer-backdrop { display: none; position: fixed; inset: 0; z-index: 2590; background: rgba(0,0,0,.55); }
+html.mobile-on .game-layout.drawer-left-open #drawer-backdrop, html.mobile-on .game-layout.drawer-right-open #drawer-backdrop { display: block; }
+html.mobile-on #right-panel #panel-log { display: block !important; position: static; width: auto; max-height: none; border: 0; background: none; overflow: hidden; }
+html.mobile-on #right-panel #panel-log .log-panel { max-height: none; overflow: hidden; padding: 4px 8px; }
+html.mobile-on #right-panel .log-entry { padding: 5px 0 5px 14px; font-size: .8rem; }
+html.mobile-on #log-section { flex: 0 0 auto; max-height: 40%; overflow: hidden; }
+html.mobile-on #pool-section { flex: 1; min-height: 0; overflow: auto; }
+html.mobile-on #right-panel #mostrissimi-panel { display: block; position: static; width: auto; max-height: none; margin: 0; padding: 8px; border: 0; background: none; }
+html.mobile-on #right-panel #mostrissimi-panel .hand-card { width: auto; margin: 0 0 6px; }
+html.mobile-on #preview-slot { padding: 10px; min-height: 0; overflow: auto; }
+
+/* messaggi "Ho capito": striscia in basso, la mappa resta visibile sopra */
+html.mobile-on #action-popup-overlay { position: fixed !important; inset: auto 0 0 0 !important; width: auto !important; height: auto !important; max-height: 44%; overflow: auto; z-index: 2500; padding: 12px 14px 14px !important; align-items: stretch !important; justify-content: flex-start !important; text-align: left !important; background: var(--papyrus) !important; color: #3b2a12 !important; border-top: 3px solid #8a6a2a; border-radius: 14px 14px 0 0; box-shadow: 0 -8px 24px rgba(0,0,0,.6); font-family: Inter, sans-serif !important; }
+html.mobile-on #action-popup-overlay > div:first-child:not(#action-popup-msg) { color: #6a1010 !important; font: 800 13px Cinzel, serif !important; margin-bottom: 6px !important; }
+html.mobile-on #action-popup-msg { color: #3b2a12 !important; font-size: .95rem !important; line-height: 1.45 !important; margin-bottom: 10px !important; max-width: none !important; }
+html.mobile-on #action-popup-overlay button { width: 100%; padding: 10px 12px !important; }
+html.mobile-on #action-popup-map { display: none !important; }
+html.mobile-on #action-popup-overlay > div:last-child { display: flex; width: 100%; }
 
 /* ---- Finestre create dal codice con colori fissi ---- */
 [style*="color:#64FFDA"] { color: #f2cf6b !important; }
@@ -224,3 +289,22 @@ html:not(.stage-on) #minimap { display: none !important; }
 #game-hand .hand-card[data-cost] { position: relative; }
 #game-hand .hand-card[data-cost]::before { content: attr(data-cost); position: absolute; left: 4px; top: 32px; z-index: 2; width: 24px; height: 24px; border-radius: 50%; background: var(--gold-grad); border: 2px solid #8a6a2a; color: #2a1800; font: 800 12px/20px Cinzel, serif; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,.4); }
 #game-hand .hand-card[data-cost] > .name { padding-left: 34px; min-height: 36px; }
+
+/* Gli ingranaggi non devono coprire la cronaca */
+html.mobile-on #right-panel .side-head { min-height: 56px; padding-right: 60px; }
+
+/* ---- Telefono in orizzontale: mappa a sinistra, colonna stretta a destra ---- */
+@media (orientation: landscape) and (max-height: 519px) {
+  html.mobile-on .game-layout { grid-template-columns: minmax(0, 1fr) 168px; grid-template-rows: auto auto minmax(0, 1fr) 96px; }
+  html.mobile-on #panel-map { grid-column: 1; grid-row: 1 / 4; }
+  html.mobile-on #game-hand { grid-column: 1; grid-row: 4; padding: 6px 8px 4px; }
+  html.mobile-on #game-hand .hand-card:not(.hand-card-artifact) { flex: 0 0 84px; width: 84px; height: 86px; min-height: 0; overflow: hidden; }
+  html.mobile-on #entities-panel { grid-column: 2; grid-row: 1; flex-direction: column; padding: 48px 4px 2px; gap: 3px; }
+  html.mobile-on .entity-panel[data-seat="top"] { flex: 0 0 auto; }
+  html.mobile-on .entity-panel[data-seat="bottom"] { position: static; grid-column: 2; grid-row: 2; width: auto; margin: 0 4px; }
+  html.mobile-on #game-bottombar { grid-column: 2; grid-row: 3 / 5; justify-self: center; align-self: center; }
+}
+
+/* La mappa riempie sempre il suo riquadro (schermi ad alta densita e ingrandimento) */
+#panel-map #gameCanvas { display: block; position: absolute; top: 0; left: 0; width: 100% !important; height: 100% !important; }
+html.stage-on #panel-map, html.mobile-on #panel-map { position: relative; }
