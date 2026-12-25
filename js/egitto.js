@@ -456,6 +456,7 @@
   function init() {
     buildMapUi();
     buildPanels();
+    toggleInfo();                         // sul telefono Info parte accesa
     stageUpdate();
     applyLayout();
     window.addEventListener("resize", stageUpdate);
