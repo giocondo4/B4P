@@ -16,3 +16,29 @@ div[style*="background:#1B2838"] strong { color: #3b2a12 !important; }
 #notice-overlay .notice-box { width: min(420px, 90%); padding: 22px 24px; text-align: center; color: #3b2a12; background: linear-gradient(#ecdcaa, #d3bd7e); border: 2px solid #8a6a2a; border-radius: 6px; box-shadow: 0 12px 34px rgba(0,0,0,.75), inset 0 0 40px rgba(120,80,20,.3); }
 #notice-overlay .notice-title { font: 800 18px Cinzel, serif; color: #6a1010; margin-bottom: 10px; }
 #notice-overlay .notice-text { font: 15px/1.5 Inter, sans-serif; margin-bottom: 16px; }
+
+/* ===== Finestre di gioco: papiro con bordo dorato ===== */
+[id$="-modal"] > div, #temple-spirit-overlay > div, #artifact-missing-overlay > div { position: relative; text-align: center; border: 3px solid #9a7a2e !important; outline: 1px solid #2bb3a8; outline-offset: -9px; padding: 30px 26px 24px !important; animation: finestra-su .28s ease-out; }
+#temple-spirit-overlay > div, #artifact-missing-overlay > div { background: linear-gradient(#ecdcaa, #d3bd7e) !important; color: #3b2a12 !important; border-radius: 6px !important; }
+#temple-spirit-overlay > div :is(h2, h3, p, strong), #artifact-missing-overlay > div :is(h2, h3, p, strong) { color: #3b2a12 !important; }
+[id$="-modal"] h2, #temple-spirit-overlay h2, #artifact-missing-overlay h2 { font: 800 1.3rem Cinzel, serif !important; letter-spacing: .06em; }
+[id$="-modal"] h2::before { content: "\2625"; display: block; font-size: 2rem; line-height: 1; margin-bottom: 4px; color: #8a6a2a; }
+[id$="-modal"] h2::after { content: ""; display: block; width: 60%; height: 2px; margin: 8px auto 0; background: linear-gradient(90deg, transparent, #8a6a2a, transparent); }
+#endgame-modal h2::before { content: "\2600"; font-size: 3.2rem; }
+#trap-modal h2::before { content: "\26A0\FE0E"; color: #a02a22; }
+#discovery-modal h2::before { content: "\1F441\FE0E"; }
+[id$="-modal"] > div [style*="--text-dim"], [id$="-modal"] > div [style*="--text)"] { color: #5a4420 !important; }
+#event-choice-options button, #event-detail-choices button, #trap-options button, #card-pick-options button { width: 100%; margin: 0 0 8px; padding: 12px; background: linear-gradient(#251d30, #15101c) !important; color: #eadfc0 !important; border: 2px solid #9a7a2e !important; border-radius: 6px; text-align: center; }
+#event-choice-options button *, #event-detail-choices button *, #trap-options button *, #card-pick-options button * { color: #eadfc0 !important; }
+#teleport-step-modal > div { pointer-events: none; }
+@keyframes finestra-su { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { [id$="-modal"] > div { animation: none; } }
+
+/* Angoli tondi e perimetro di bende di mummia */
+html [id$="-modal"] > div, html #temple-spirit-overlay > div, html #artifact-missing-overlay > div {
+  border: 16px solid transparent !important; border-radius: 34px !important; outline: 0;
+  background: linear-gradient(#ecdcaa, #d3bd7e) padding-box,
+    repeating-linear-gradient(28deg, transparent 0 17px, rgba(74,56,30,.6) 17px 19px, rgba(255,250,230,.55) 19px 22px, transparent 22px 41px) border-box,
+    repeating-linear-gradient(-42deg, #e8dfc4 0 11px, #a8976f 11px 13px, #d5c7a0 13px 24px, #796845 24px 26px) border-box !important;
+  box-shadow: 0 0 0 2px #4a381e, 0 14px 34px rgba(0,0,0,.75), inset 0 0 0 2px #6b5530, inset 0 0 26px rgba(90,60,20,.35) !important;
+}
