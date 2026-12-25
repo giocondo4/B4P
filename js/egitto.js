@@ -130,16 +130,20 @@
       '<input id="zoom-range" type="range" min="100" max="500" step="5" value="100" aria-label="Zoom">' +
       '<button type="button" id="zoom-out" aria-label="Allontana">\u2212</button><span id="zoom-label">100%</span>';
     panel.appendChild(ui);
+    // Telefono: lo zoom sta chiuso in una lente; un tocco apre e richiude la barra
+    var lens = document.createElement("button");
+    lens.type = "button"; lens.id = "zoom-toggle"; lens.textContent = "\uD83D\uDD0D";
+    lens.setAttribute("aria-label", "Zoom"); lens.setAttribute("aria-expanded", "false");
+    lens.addEventListener("click", function () { lens.setAttribute("aria-expanded", String(ui.classList.toggle("open"))); });
+    ui.insertBefore(lens, ui.firstChild);
     var mini = document.createElement("canvas");
     mini.id = "minimap"; mini.width = 132; mini.height = 138;
     panel.appendChild(mini);
-    var ol = document.createElement("button");
-    ol.id = "open-left"; ol.type = "button"; ol.className = "btn open-drawer"; ol.textContent = "\u25B6 Anteprima";
-    ol.addEventListener("click", function () { openDrawer("left"); });
-    var orr = document.createElement("button");
-    orr.id = "open-right"; orr.type = "button"; orr.className = "btn open-drawer"; orr.textContent = "Cronaca \u25C0";
-    orr.addEventListener("click", function () { openDrawer("right"); });
-    panel.appendChild(ol); panel.appendChild(orr);
+    var ib = document.createElement("button");
+    ib.id = "open-info"; ib.type = "button"; ib.className = "btn open-drawer"; ib.textContent = "Info";
+    ib.setAttribute("aria-pressed", "false");
+    ib.addEventListener("click", toggleInfo);
+    panel.appendChild(ib);
     document.getElementById("zoom-in").addEventListener("click", function () { zoomCenter(1.25); });
     document.getElementById("zoom-out").addEventListener("click", function () { zoomCenter(1 / 1.25); });
     document.getElementById("zoom-range").addEventListener("input", function (e) {
@@ -256,11 +260,32 @@
     var layout = document.querySelector("#screen-game .game-layout");
     if (layout) layout.classList.remove("drawer-left-open", "drawer-right-open");
   }
-  function openDrawer(side) {
-    var layout = document.querySelector("#screen-game .game-layout");
-    if (!layout) return;
-    closeDrawers();
-    layout.classList.add("drawer-" + side + "-open");
+  // Telefono: un solo tasto accende/spegne Anteprima + Cronaca senza oscurare il gioco
+  function infoOn() { var l = document.querySelector("#screen-game .game-layout"); return !!(l && l.classList.contains("info-on")); }
+  function toggleInfo() {
+    var l = document.querySelector("#screen-game .game-layout");
+    if (!l) return;
+    var on = l.classList.toggle("info-on");
+    document.getElementById("open-info").setAttribute("aria-pressed", String(on));
+    armed = null; hoverCard = null; renderPreview();
+    recenterSoon();
+  }
+  // Con le info accese: primo tocco = anteprima, secondo tocco sulla stessa carta = apre la carta
+  var armed = null;
+  function wireTap() {
+    var hand = document.getElementById("game-hand");
+    if (!hand) return;
+    hand.addEventListener("click", function (e) {
+      if (stageOn || !infoOn()) return;
+      var card = e.target.closest && e.target.closest(".hand-card");
+      if (!card) return;
+      var nm = card.querySelector(".name") || card.children[1];
+      var c = nm ? cardByName(nm.textContent) : null;
+      if (!c) return;
+      if (armed === c.name) { armed = null; return; }
+      e.stopPropagation();
+      armed = c.name; hoverCard = c; renderPreview();
+    }, true);
   }
   function togglePanel(side) {
     if (!stageOn) { closeDrawers(); return; }
@@ -328,7 +353,7 @@
     var ov = document.getElementById("action-popup-overlay");
     if (c) slot.innerHTML = cardHtml(c);
     else if (ov && activeMsg) slot.innerHTML = '<div class="pv-msg"><small>ORA</small>' + activeMsg + "</div>";
-    else slot.innerHTML = '<div class="pv pv-empty"><b>\u2625</b>Passa il mouse su una carta per vederla qui.</div>';
+    else slot.innerHTML = '<div class="pv pv-empty"><b>\u2625</b>' + (stageOn ? "Passa il mouse su" : "Tocca") + " una carta per vederla qui.</div>";
     if (ov) ov.classList.toggle("nomsg", !c && !!activeMsg);
   }
   function wireHover(id) {
@@ -344,7 +369,7 @@
     el.addEventListener("mouseout", function (e) {
       var to = e.relatedTarget;
       if (to && el.contains(to) && to.closest && to.closest(".hand-card")) return;
-      if (hoverCard) { hoverCard = null; renderPreview(); }
+      if (hoverCard && (stageOn || !infoOn())) { hoverCard = null; renderPreview(); }
     });
   }
   function watchPopups() {
@@ -437,6 +462,7 @@
     window.addEventListener("orientationchange", function () { setTimeout(stageUpdate, 200); });
     wireHover("game-hand");
     wireHover("mostrissimi-panel");
+    wireTap();
     watchPopups();
     watch("entities-panel", decorateZones);
     watch("game-hand", fitHand);
