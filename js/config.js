@@ -7,3 +7,10 @@ window.PENUMBRA_CONFIG = {
   EMAIL_DOMAIN: "test.local",
   MIN_PASSWORD_LEN: 6
 };
+
+// Carica animazioni e suoni (js/effetti.js) dopo gli altri script
+window.addEventListener("DOMContentLoaded", function () {
+  var s = document.createElement("script");
+  s.src = "js/effetti.js";
+  document.body.appendChild(s);
+});
