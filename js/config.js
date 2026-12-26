@@ -8,9 +8,9 @@ window.PENUMBRA_CONFIG = {
   MIN_PASSWORD_LEN: 6
 };
 
-// Carica animazioni, suoni e Codex dopo gli altri script
+// Carica correzione IA, animazioni, suoni e Codex dopo gli altri script
 window.addEventListener("DOMContentLoaded", function () {
-  ["js/effetti.js", "js/codex.js"].forEach(function (src) {
+  ["js/ia.js", "js/effetti.js", "js/codex.js"].forEach(function (src) {
     var s = document.createElement("script");
     s.src = src;
     document.body.appendChild(s);
