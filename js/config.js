@@ -10,7 +10,7 @@ window.PENUMBRA_CONFIG = {
 
 // Carica correzione IA, animazioni, suoni e Codex dopo gli altri script
 window.addEventListener("DOMContentLoaded", function () {
-  ["js/ia.js", "js/effetti.js", "js/codex.js"].forEach(function (src) {
+  ["js/danni.js", "js/ia.js", "js/effetti.js", "js/codex.js"].forEach(function (src) {
     var s = document.createElement("script");
     s.src = src;
     document.body.appendChild(s);

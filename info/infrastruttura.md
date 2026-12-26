@@ -3,7 +3,7 @@
 Aggiornato: 26 dicembre 2026. GitHub, Supabase e Cloudflare usano l'email battle4pen@gmail.com.
 
 ## Repository
-- github.com/giocondo4/B4P (fork di frazecc/battle4penumbra, che resta intatto).
+- github.com/giocondo4/B4P (fork di frazecc/battle4penumbra, ora archiviato).
 - Ramo di prova: `anteprima`. Il ramo `grafica` è superato.
 
 ## Supabase (hvkrelczhrntnvxksiee, eu-central-1)
@@ -19,5 +19,5 @@ Aggiornato: 26 dicembre 2026. GitHub, Supabase e Cloudflare usano l'email battle
 
 ## File aggiunti sopra il motore
 - `css/grafica.css`, `js/grafica.js`, `css/egitto.css`, `js/egitto.js`, `css/dialoghi.css`, `js/dialoghi.js`.
-- `js/effetti.js` e `js/codex.js`, caricati da `js/config.js` (che scrive anche la versione v052).
+- `js/danni.js`, `js/ia.js`, `js/effetti.js` e `js/codex.js`, caricati da `js/config.js` (che scrive anche la versione v052).
 - Il testo "Partita ripresa" riporta ancora v051 (da `app.js`).
