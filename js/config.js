@@ -16,3 +16,9 @@ window.addEventListener("DOMContentLoaded", function () {
     document.body.appendChild(s);
   });
 });
+
+// Numero di versione mostrato in alto (app.js resta alla 051)
+window.addEventListener("load", function () {
+  var v = document.getElementById("app-version");
+  if (v) v.textContent = "v052";
+});
