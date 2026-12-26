@@ -8,9 +8,11 @@ window.PENUMBRA_CONFIG = {
   MIN_PASSWORD_LEN: 6
 };
 
-// Carica animazioni e suoni (js/effetti.js) dopo gli altri script
+// Carica animazioni, suoni e Codex dopo gli altri script
 window.addEventListener("DOMContentLoaded", function () {
-  var s = document.createElement("script");
-  s.src = "js/effetti.js";
-  document.body.appendChild(s);
+  ["js/effetti.js", "js/codex.js"].forEach(function (src) {
+    var s = document.createElement("script");
+    s.src = src;
+    document.body.appendChild(s);
+  });
 });
