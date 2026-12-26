@@ -1,8 +1,13 @@
 {
   "name": "b4p",
   "compatibility_date": "2026-12-01",
+  "main": "worker/anti-pausa.js",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "triggers": {
+    "crons": ["17 6 * * *"]
   },
   "previews": {}
 }
