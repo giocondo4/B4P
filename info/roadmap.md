@@ -10,14 +10,17 @@ Aggiornato: 26 dicembre 2026 (versione v052)
 - Animazioni e suoni (`js/effetti.js`), spenti da Anti-epilessia / Audio.
 - Codex (`js/codex.js`): regole a racconto e carte.
 - Sicurezza Supabase e anti-pausa.
+- Correzione IA (`js/ia.js`): libera il Tempio, evoca ed esplora.
+- Vecchio setup spento (confermato da Francesco): sito e database eliminati, repo frazecc archiviato.
 
-## Da fare
-1. Rifinitura dei dialoghi (rimandata: per ora va bene).
+## Da fare (nulla di urgente)
+1. Rifinitura dei dialoghi.
 2. Rileggere le regole del Codex giocando.
-3. Spegnere il vecchio setup (solo con conferma esplicita).
+3. Verificare se l'IA attacca quando è a contatto.
+4. Far provare il gioco a un amico.
 
 ## Regole di lavoro
 - Le novità si mostrano prima (immagini o ramo `anteprima`), poi si pubblicano su `main` con l'ok.
 - Prima di toccare Supabase: spiegare impatto e rollback e aspettare il sì.
 - File consegnati in una cartella con data e ora. Nessuna modifica manuale per Francesco.
-- Niente pull request (il fork punterebbe al vecchio repo).
+- Niente pull request.
