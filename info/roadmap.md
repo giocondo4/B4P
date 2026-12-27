@@ -1,6 +1,6 @@
 # Roadmap – Battle for Penumbra
 
-Aggiornato: 27 dicembre 2026 (versione v052)
+Aggiornato: 27 dicembre 2026 (versione v053)
 
 ## Fatto e pubblicato su `main`
 - Porting su giocondo4 (GitHub, Supabase, Cloudflare).
@@ -10,15 +10,15 @@ Aggiornato: 27 dicembre 2026 (versione v052)
 - Animazioni e suoni (`js/effetti.js`), spenti da Anti-epilessia / Audio.
 - Codex (`js/codex.js`): regole a racconto e carte.
 - Sicurezza Supabase e anti-pausa.
-- Correzione IA (`js/ia.js`): libera il Tempio, evoca ed esplora.
 - Correzione danni (`js/danni.js`): magie, trappole ed effetti di danno ora funzionano.
-- IA: attacca anche subito dopo essersi avvicinata.
+- IA a punti (`js/ia.js`) con tre caratteri: equilibrato, aggressivo, prudente.
 - Vecchio setup spento (confermato da Francesco): sito e database eliminati, repo frazecc archiviato.
 
 ## Da fare (nulla di urgente)
-1. Rifinitura dei dialoghi.
-2. Rileggere le regole del Codex giocando.
-3. Far provare il gioco a un amico.
+1. Provare i tre caratteri e ritoccare i punti.
+2. Rifinitura dei dialoghi.
+3. Rileggere le regole del Codex giocando.
+4. Far provare il gioco a un amico.
 
 ## Regole di lavoro
 - Le novità si mostrano prima (immagini o ramo `anteprima`), poi si pubblicano su `main` con l'ok.
