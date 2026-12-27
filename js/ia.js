@@ -1,19 +1,163 @@
-// Correzione IA: senza questa, considera la nebbia vietata e le sue creature restano ferme sul Tempio.
-// Non modifica il motore: mentre l'IA sceglie DOVE andare, la nebbia non la spaventa;
-// il movimento vero segue le regole normali (chi esplora diventa avvizzito).
+// IA a punti: ogni azione ha un valore e l'IA sceglie quella che vale di più.
+// Tre caratteri. Non modifica il motore.
 (function () {
   "use strict";
   if (typeof GameState === "undefined") return;
-  var P = GameState.prototype, sceglie = false, regoleVere = 0;
-  var vera = P.isCellDiscovered, raggiunge = P.getReachableCells, muove = P.tryMoveOrAttack, turno = P.runAITurn;
+  var P = GameState.prototype;
 
+  // ---------- TABELLA DEI PUNTI ----------
+  var BASE = { uccide: 50, uccideArtefatto: 40, danno: 4, dannoArtefatto: 4, perde: -30, perdeArtefatto: -100,
+    ferito: -1, feritoArtefatto: -4, verso: 4, versoArtefatto: 4, minaccia: -10, artefattoLontano: 6,
+    artefattoEsposto: -40, scorta: 1, tempio: -8, centro: 1, esplora: 3, mana: 1, magiaArtefatto: 20,
+    portatorePV: 2, portatoreLontano: 1 };
+  var CARATTERI = [
+    { nome: "equilibrato", w: {} },
+    { nome: "aggressivo", w: { uccide: 70, uccideArtefatto: 80, danno: 6, dannoArtefatto: 8, perde: -20, verso: 5, versoArtefatto: 8, minaccia: -3, scorta: 0.5 } },
+    { nome: "prudente", w: { uccide: 45, perde: -50, minaccia: -25, verso: 2, versoArtefatto: 2, scorta: 3, artefattoLontano: 10, artefattoEsposto: -60 } }
+  ];
+  function carattere(g, ai) {
+    var i = g.entities.filter(function (e) { return !e.isHuman; }).indexOf(ai);
+    var c = CARATTERI[Math.max(0, i) % CARATTERI.length];
+    return { nome: c.nome, w: Object.assign({}, BASE, c.w) };
+  }
+
+  var forza = function (u) { return (u.atk || 0) + (u.permanentAtkBonus || 0); };
+  var costo = function (c) { return c.currentCost !== undefined ? c.currentCost : (c.cost || 0); };
+  var fermo = function (g) { return g.phase !== "playing" || !!g.pendingTrap || !!g.pendingTrapWindow; };
+  function nemici(g, ai) {
+    var r = [];
+    g.entities.forEach(function (e) {
+      if (e !== ai && !e.isFallen) e.field.forEach(function (u) { r.push({ u: u, e: e }); });
+    });
+    return r;
+  }
+  function valoreAttacco(ai, u, f, W) {
+    var danno = Math.max(0, forza(u) - (f.u.shields || 0)), uccide = danno >= (f.u.currentHp || 1);
+    var ritorno = uccide ? 0 : Math.max(0, forza(f.u) - (u.shields || 0)), muore = ritorno >= (u.currentHp || 1);
+    var art = f.e.artifactAttachedTo === f.u.instanceId, mio = ai.artifactAttachedTo === u.instanceId;
+    var s = uccide ? W.uccide + (art ? W.uccideArtefatto : 0) : danno * (W.danno + (art ? W.dannoArtefatto : 0));
+    return s + (muore ? W.perde + (mio ? W.perdeArtefatto : 0) : ritorno * (W.ferito + (mio ? W.feritoArtefatto : 0)));
+  }
+  function valorePosizione(ai, u, q, r, W, fs) {
+    var mio = ai.artifactAttachedTo === u.instanceId, s = 0, vicino = 99, vicinoArt = 99, minaccia = 0;
+    fs.forEach(function (f) {
+      var x = hexDistance(q, r, f.u.q, f.u.r);
+      vicino = Math.min(vicino, x);
+      if (f.e.artifactAttachedTo === f.u.instanceId) vicinoArt = Math.min(vicinoArt, x);
+      if (x <= 1) minaccia = Math.max(minaccia, forza(f.u) >= (u.currentHp || 1) ? 1 : 0.4);
+    });
+    if (mio) s += W.artefattoLontano * Math.min(vicino, 6) + W.artefattoEsposto * minaccia;
+    else {
+      if (vicino < 99) s -= W.verso * vicino;
+      if (vicinoArt < 99) s -= W.versoArtefatto * vicinoArt;
+      s += W.minaccia * minaccia;
+      var p = ai.field.find(function (x) { return x.instanceId === ai.artifactAttachedTo; });
+      if (p) s -= W.scorta * Math.min(hexDistance(q, r, p.q, p.r), 6);
+    }
+    if (ai.templeKey === q + "," + r) s += W.tempio;
+    return s - W.centro * hexDistance(q, r, 0, 0);
+  }
+
+  function lega(g, ai, W) {
+    if (fermo(g) || ai.hasArtifactOnField() || !ai.field.length) return;
+    var a = ai.hand.find(function (c) { return c.id === "artifact" || c.type === "artefatto"; });
+    if (!a || !ai.canPay(a.currentCost || 0)) return;
+    var fs = nemici(g, ai);
+    var voto = function (u) {
+      return (u.currentHp || 0) * W.portatorePV + Math.min.apply(null, [6].concat(fs.map(function (f) { return hexDistance(u.q, u.r, f.u.q, f.u.r); }))) * W.portatoreLontano;
+    };
+    g.selectedCard = a; g.attachMode = true;
+    g.attachArtifactToUnit(ai.field.slice().sort(function (x, y) { return voto(y) - voto(x); })[0].instanceId);
+  }
+  function evoca(g, ai) {
+    if (fermo(g)) return;
+    var posto = g._findPlacementHex(ai);
+    if (!posto) return;
+    var val = function (c) { return (c.atk || 0) + (c.hp || 0) + (c.cost || 0); };
+    var m = ai.hand.filter(function (c) { return c.type === "mostro" && ai.canPay(costo(c)); })
+      .sort(function (a, b) { return val(b) - val(a); })[0];
+    if (m) { g.selectedCard = m; g.playMode = true; g.playCardOnHex(posto[0], posto[1]); }
+  }
+  function maledici(g, ai, W) {
+    var c = ai.hand.filter(function (c) { return c.type === "maledizione" && ai.canPay(costo(c)); })
+      .sort(function (a, b) { return (b.cost || 0) - (a.cost || 0); })[0];
+    var fs = nemici(g, ai);
+    if (!c || !fs.length || fermo(g)) return;
+    var val = function (f) { return (f.e.artifactAttachedTo === f.u.instanceId ? W.magiaArtefatto : 0) + (f.u.atk || 0) + (f.u.currentHp || 0); };
+    fs.sort(function (a, b) { return val(b) - val(a); });
+    ai.pay(costo(c));
+    ai.hand = ai.hand.filter(function (x) { return x !== c; });
+    ai.graveyard.push(c);
+    g.addLog(ai.name + " lancia " + c.name + "!", true);
+    fs.slice(0, c.multiTarget || 1).forEach(function (f) {
+      try { g._resolveEffect(c.effectId, ai, f.u); } catch (e) { console.warn("IA magia", e); }
+    });
+  }
+
+  function gioca(g, ai, W) {
+    lega(g, ai, W); evoca(g, ai); lega(g, ai, W);
+    maledici(g, ai, W);
+    var mosse = new Set();
+    for (var n = 0; n < 30 && !fermo(g); n++) {
+      var fs = nemici(g, ai), meglio = null;
+      var proponi = function (s, u, q, r, mv) { if (s > 0 && (!meglio || s > meglio.s)) meglio = { s: s, u: u, q: q, r: r, mv: mv }; };
+      ai.field.forEach(function (u) {
+        if (u.isWithered) return;
+        if (!u.movedThisTurn || ai.canPay(1)) fs.forEach(function (f) {
+          if (hexDistance(u.q, u.r, f.u.q, f.u.r) === 1) proponi(valoreAttacco(ai, u, f, W), u, f.u.q, f.u.r);
+        });
+        if (mosse.has(u.instanceId) || !g.isCellDiscovered(u.q, u.r, ai)) return;
+        var qui = valorePosizione(ai, u, u.q, u.r, W, fs);
+        g.getReachableCells(u, ai).cells.forEach(function (info, key) {
+          var k = key.split(",").map(Number), nebbia = !g.isCellDiscovered(k[0], k[1], ai);
+          var s = valorePosizione(ai, u, k[0], k[1], W, fs) - qui + (nebbia ? W.esplora : 0) - W.mana * info.cost;
+          if (!nebbia && info.cost + 1 <= ai.mana) {
+            var a = 0;
+            fs.forEach(function (f) { if (hexDistance(k[0], k[1], f.u.q, f.u.r) === 1) a = Math.max(a, valoreAttacco(ai, u, f, W)); });
+            s += a * 0.8;
+          }
+          proponi(s, u, k[0], k[1], true);
+        });
+      });
+      if (!meglio) break;
+      var u = meglio.u, prima = [u.q, u.r, ai.mana];
+      if (meglio.mv) mosse.add(u.instanceId);
+      g.selectedUnit = u; g.moveMode = true;
+      g.tryMoveOrAttack(meglio.q, meglio.r);
+      if (prima[0] === u.q && prima[1] === u.r && prima[2] === ai.mana && !u.isWithered) { mosse.add(u.instanceId); n += 3; }
+      lega(g, ai, W);
+    }
+    evoca(g, ai); lega(g, ai, W);
+  }
+
+  // Chiude il turno come fa il motore
+  function chiudi(g) {
+    if (g._aiEndTurnTimeout) clearTimeout(g._aiEndTurnTimeout);
+    g._aiEndTurnTimeout = setTimeout(async function () {
+      g._aiEndTurnTimeout = null;
+      g._aiTurnLock = false;
+      g.targetMode = null;
+      g.pendingSpellTarget = null;
+      if (window.waitForPopups) {
+        try { await Promise.race([window.waitForPopups(), new Promise(function (r) { setTimeout(r, 2500); })]); } catch (e) { /* ignora */ }
+      }
+      if (!(g.currentEntity && g.currentEntity.isHuman)) {
+        try { g.endTurn(); } catch (e) { console.error("endTurn IA", e); }
+      }
+      if (window.onGameUpdate) window.onGameUpdate();
+      if (g.phase === "ended" && window.onGameEnd) window.onGameEnd(g);
+      else if (g.currentEntity && !g.currentEntity.isHuman && g.phase === "playing") setTimeout(function () { g.runAITurn(); }, 400);
+    }, 500);
+  }
+
+  // I Caduti usano il motore: la nebbia non li deve bloccare
+  var sceglie = false, regoleVere = 0;
+  var vera = P.isCellDiscovered, raggiunge = P.getReachableCells, muove = P.tryMoveOrAttack, delMotore = P.runAITurn;
   P.isCellDiscovered = function (q, r, e) {
     if (sceglie && !regoleVere && e && !e.isHuman) return true;
     return vera.apply(this, arguments);
   };
-  P.getReachableCells = function (unit, e) {
-    // una sola mossa per creatura a turno, per non fare avanti e indietro
-    if (sceglie && !regoleVere && unit && unit.movedThisTurn) return { cells: new Map(), attackTargets: [] };
+  P.getReachableCells = function () {
     regoleVere++;
     try { return raggiunge.apply(this, arguments); } finally { regoleVere--; }
   };
@@ -21,55 +165,24 @@
     regoleVere++;
     try { return muove.apply(this, arguments); } finally { regoleVere--; }
   };
-  // Prima libera il proprio Tempio, altrimenti non può evocare mostri
-  function liberaTempio(g) {
-    var ai = g.currentEntity;
-    if (g._aiTurnLock || g.winner || !ai || ai.isHuman || ai.isFallen || !ai.templeKey) return;
-    if (!ai.hand.some(function (c) { return c.type === "mostro" && ai.canPay(c.currentCost !== undefined ? c.currentCost : c.cost); })) return;
-    var t = ai.templeKey.split(",").map(Number), u = g.getUnitAt(t[0], t[1]);
-    if (!u || u.ownerId !== ai.id || u.isWithered || u.movedThisTurn) return;
-    var meta = null, voto = 1e9;
-    raggiunge.call(g, u, ai).cells.forEach(function (info, key) {
-      var c = key.split(",").map(Number);
-      // passo più economico, meglio se già scoperto e verso il centro
-      var v = (info.cost || 0) * 100 + (vera.call(g, c[0], c[1], ai) ? 0 : 50) + (Math.abs(c[0]) + Math.abs(c[1]) + Math.abs(c[0] + c[1])) / 2;
-      if (v < voto) { voto = v; meta = c; }
-    });
-    if (!meta) return;
-    g.selectedUnit = u; g.moveMode = true;
-    g.tryMoveOrAttack(meta[0], meta[1]);
-  }
-  // Dopo il movimento: chi è arrivato a contatto attacca (costa 1 mana, come per il giocatore)
-  function attaccaDopoMossa(g) {
-    var ai = g.currentEntity;
-    ai.field.slice().forEach(function (u) {
-      if (g.pendingTrap || g.pendingTrapWindow || g.phase !== "playing") return;
-      if (ai.field.indexOf(u) < 0 || !u.movedThisTurn || u.isWithered || !ai.canPay(1)) return;
-      var scelto = null, migliore = 0;
-      g._hexesInRange(u.q, u.r, 1).forEach(function (h) {
-        var n = g.getUnitAt(h[0], h[1]);
-        if (!n || n.ownerId === ai.id) return;
-        var forza = (u.atk || 0) + (u.permanentAtkBonus || 0), eo = g.getEntityById(n.ownerId);
-        // stessi criteri di prudenza del motore
-        var voto = forza >= (n.currentHp || 1) ? 50 : forza * 2;
-        if ((n.atk || 0) + (n.permanentAtkBonus || 0) >= (u.currentHp || 1)) voto -= 30;
-        if (eo && eo.isHuman) voto += 15;
-        if (eo && eo.artifactAttachedTo === n.instanceId) voto += 10;
-        if (voto > migliore) { migliore = voto; scelto = h; }
-      });
-      if (!scelto) return;
-      g.selectedUnit = u; g.moveMode = true;
-      g.tryMoveOrAttack(scelto[0], scelto[1]);
-    });
-  }
+
   P.runAITurn = function () {
-    try { liberaTempio(this); } catch (e) { console.warn("IA tempio", e); }
-    sceglie = true;
-    var libero = !this._aiTurnLock, chi = this.currentEntity, esito;
-    try { esito = turno.apply(this, arguments); } finally { sceglie = false; }
-    if (libero && this._aiTurnLock && chi && this.currentEntity === chi && !chi.isFallen) {
-      try { attaccaDopoMossa(this); } catch (e) { console.warn("IA attacco", e); }
+    var ai = this.currentEntity;
+    if (this._aiTurnLock || this.pendingTrapWindow || this.pendingTrap) return;
+    if (!ai || ai.isHuman || this.phase !== "playing") return;
+    if (ai.isFallen) {
+      sceglie = true;
+      try { return delMotore.apply(this, arguments); } finally { sceglie = false; }
     }
-    return esito;
+    this._aiTurnLock = true;
+    this.targetMode = this.pendingSpellTarget = this.pendingMovePath = null;
+    this.moveMode = this.playMode = this.attachMode = false;
+    var c = carattere(this, ai);
+    this.addLog(ai.name + " (" + c.nome + ") sta pensando...");
+    try { gioca(this, ai, c.w); } catch (e) { console.error("IA punti", e); }
+    this.selectedUnit = this.selectedCard = null;
+    this.moveMode = false;
+    // Se aspetta la trappola del giocatore, il turno si chiude dopo la sua risposta
+    if (!(this.pendingTrap && this.pendingTrap.owner.isHuman)) chiudi(this);
   };
 })();
