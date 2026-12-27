@@ -27,7 +27,8 @@
   function nemici(g, ai) {
     var r = [];
     g.entities.forEach(function (e) {
-      if (e !== ai && !e.isFallen) e.field.forEach(function (u) { r.push({ u: u, e: e }); });
+      // Nebbia di guerra: come il giocatore, vede solo le creature nel suo campo visivo
+      if (e !== ai && !e.isFallen) e.field.forEach(function (u) { if (g.isUnitVisibleTo(ai, u)) r.push({ u: u, e: e }); });
     });
     return r;
   }
@@ -78,20 +79,22 @@
       .sort(function (a, b) { return val(b) - val(a); })[0];
     if (m) { g.selectedCard = m; g.playMode = true; g.playCardOnHex(posto[0], posto[1]); }
   }
+  // Le benedizioni (PV, scudo, ATK) vanno sulle proprie creature, danni e distruzione sui nemici visibili
   function maledici(g, ai, W) {
-    var c = ai.hand.filter(function (c) { return c.type === "maledizione" && ai.canPay(costo(c)); })
+    if (fermo(g)) return;
+    var proprie = ai.field.map(function (u) { return { u: u, e: ai }; });
+    var visibili = nemici(g, ai);
+    var bersagli = function (c) { return /heal|shield|atk/.test(c.effectId) ? proprie : visibili; };
+    var c = ai.hand.filter(function (c) { return c.type === "maledizione" && ai.canPay(costo(c)) && (!c.needsTarget || bersagli(c).length); })
       .sort(function (a, b) { return (b.cost || 0) - (a.cost || 0); })[0];
-    var fs = nemici(g, ai);
-    if (!c || !fs.length || fermo(g)) return;
+    if (!c) return;
     var val = function (f) { return (f.e.artifactAttachedTo === f.u.instanceId ? W.magiaArtefatto : 0) + (f.u.atk || 0) + (f.u.currentHp || 0); };
-    fs.sort(function (a, b) { return val(b) - val(a); });
-    ai.pay(costo(c));
-    ai.hand = ai.hand.filter(function (x) { return x !== c; });
-    ai.graveyard.push(c);
-    g.addLog(ai.name + " lancia " + c.name + "!", true);
-    fs.slice(0, c.multiTarget || 1).forEach(function (f) {
-      try { g._resolveEffect(c.effectId, ai, f.u); } catch (e) { console.warn("IA magia", e); }
-    });
+    g.selectedCard = c; g.playMode = true;
+    g.playCardOnHex(0, 0); // stesso percorso del giocatore
+    if (!g.targetMode) return;
+    var scelti = bersagli(c).slice().sort(function (a, b) { return val(b) - val(a); }).slice(0, c.multiTarget || 1);
+    scelti.forEach(function (f) { if (g.targetMode) g.selectTargetUnit(f.u); });
+    if (g.targetMode) g.confirmSpellCast(true);
   }
 
   function gioca(g, ai, W) {
