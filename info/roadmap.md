@@ -1,6 +1,6 @@
 # Roadmap – Battle for Penumbra
 
-Aggiornato: 27 dicembre 2026 (versione v056, in anteprima)
+Aggiornato: 27 dicembre 2026 (versione v057, in anteprima)
 
 ## Fatto e pubblicato su `main`
 - Porting su giocondo4 (GitHub, Supabase, Cloudflare).
@@ -13,12 +13,15 @@ Aggiornato: 27 dicembre 2026 (versione v056, in anteprima)
 - Correzione danni (`js/danni.js`): magie, trappole ed effetti di danno ora funzionano.
 - IA a punti (`js/ia.js`) con tre caratteri: equilibrato, aggressivo, prudente.
 - Vecchio setup spento (confermato da Francesco): sito e database eliminati, repo frazecc archiviato.
-
 - v054: l'IA rispetta la nebbia di guerra e usa bene le maledizioni.
 - v055: il giocatore non può scegliere creature nascoste dalla nebbia.
+- v056: l'IA attacca i Caduti quando serve; numero di versione corretto ovunque; modalità di prova senza carte (indirizzo con ?prova, temporanea).
 
 ## In anteprima (da pubblicare)
-- v056: l'IA attacca i Caduti quando serve; numero di versione corretto ovunque; modalità di prova senza carte (indirizzo con ?prova).
+- v057: carte disattivate per tutti (resta l'Artefatto), in attesa di rivedere la meccanica.
+
+## Da chiarire
+- Caselle di movimento al buio: quella occupata da un nemico nascosto non si illumina e lo fa intuire.
 
 ## Da fare (nulla di urgente)
 1. Provare i tre caratteri e ritoccare i punti.
