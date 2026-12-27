@@ -39,9 +39,37 @@
     g.selectedUnit = u; g.moveMode = true;
     g.tryMoveOrAttack(meta[0], meta[1]);
   }
+  // Dopo il movimento: chi è arrivato a contatto attacca (costa 1 mana, come per il giocatore)
+  function attaccaDopoMossa(g) {
+    var ai = g.currentEntity;
+    ai.field.slice().forEach(function (u) {
+      if (g.pendingTrap || g.pendingTrapWindow || g.phase !== "playing") return;
+      if (ai.field.indexOf(u) < 0 || !u.movedThisTurn || u.isWithered || !ai.canPay(1)) return;
+      var scelto = null, migliore = 0;
+      g._hexesInRange(u.q, u.r, 1).forEach(function (h) {
+        var n = g.getUnitAt(h[0], h[1]);
+        if (!n || n.ownerId === ai.id) return;
+        var forza = (u.atk || 0) + (u.permanentAtkBonus || 0), eo = g.getEntityById(n.ownerId);
+        // stessi criteri di prudenza del motore
+        var voto = forza >= (n.currentHp || 1) ? 50 : forza * 2;
+        if ((n.atk || 0) + (n.permanentAtkBonus || 0) >= (u.currentHp || 1)) voto -= 30;
+        if (eo && eo.isHuman) voto += 15;
+        if (eo && eo.artifactAttachedTo === n.instanceId) voto += 10;
+        if (voto > migliore) { migliore = voto; scelto = h; }
+      });
+      if (!scelto) return;
+      g.selectedUnit = u; g.moveMode = true;
+      g.tryMoveOrAttack(scelto[0], scelto[1]);
+    });
+  }
   P.runAITurn = function () {
     try { liberaTempio(this); } catch (e) { console.warn("IA tempio", e); }
     sceglie = true;
-    try { return turno.apply(this, arguments); } finally { sceglie = false; }
+    var libero = !this._aiTurnLock, chi = this.currentEntity, esito;
+    try { esito = turno.apply(this, arguments); } finally { sceglie = false; }
+    if (libero && this._aiTurnLock && chi && this.currentEntity === chi && !chi.isFallen) {
+      try { attaccaDopoMossa(this); } catch (e) { console.warn("IA attacco", e); }
+    }
+    return esito;
   };
 })();
