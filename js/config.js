@@ -20,5 +20,5 @@ window.addEventListener("DOMContentLoaded", function () {
 // Numero di versione mostrato in alto (app.js resta alla 051)
 window.addEventListener("load", function () {
   var v = document.getElementById("app-version");
-  if (v) v.textContent = "v054";
+  if (v) v.textContent = "v055";
 });
