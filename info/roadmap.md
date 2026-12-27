@@ -1,6 +1,6 @@
 # Roadmap – Battle for Penumbra
 
-Aggiornato: 27 dicembre 2026 (versione v057, in anteprima)
+Aggiornato: 27 dicembre 2026 (versione v058, in anteprima)
 
 ## Fatto e pubblicato su `main`
 - Porting su giocondo4 (GitHub, Supabase, Cloudflare).
@@ -15,12 +15,17 @@ Aggiornato: 27 dicembre 2026 (versione v057, in anteprima)
 - Vecchio setup spento (confermato da Francesco): sito e database eliminati, repo frazecc archiviato.
 - v054: l'IA rispetta la nebbia di guerra e usa bene le maledizioni.
 - v055: il giocatore non può scegliere creature nascoste dalla nebbia.
-- v056: l'IA attacca i Caduti quando serve; numero di versione corretto ovunque; modalità di prova senza carte (indirizzo con ?prova, temporanea).
+- v056: l'IA attacca i Caduti quando serve; numero di versione corretto ovunque.
+- v057: carte disattivate per tutti (resta l'Artefatto), in attesa di rivedere la meccanica (`js/prova.js`).
 
 ## In anteprima (da pubblicare)
-- v057: carte disattivate per tutti (resta l'Artefatto), in attesa di rivedere la meccanica.
+- v058: tolta la scelta delle buste a inizio partita.
 
-## Da chiarire
+## Da sistemare
+- Da PC la visuale si sposta verso il centro quando si seleziona qualcosa: non riprodotto, servono dettagli.
+
+## Da decidere
+- Nuova meccanica delle carte.
 - Caselle di movimento al buio: quella occupata da un nemico nascosto non si illumina e lo fa intuire.
 
 ## Da fare (nulla di urgente)
