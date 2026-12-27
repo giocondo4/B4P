@@ -1,13 +1,12 @@
-// Modalità di prova senza carte: si attiva solo aprendo il sito con "?prova" nell'indirizzo.
-// Resta in mano solo l'Artefatto, per tutti (giocatore e IA). Niente Mostrissimi da evocare.
+// Carte disattivate (in attesa di rivedere la meccanica): in mano resta solo l'Artefatto, per tutti.
+// Per riaccenderle basta togliere "js/prova.js" dall'elenco in js/config.js.
 (function () {
   "use strict";
-  if (typeof GameState === "undefined" || !/prova/i.test(location.search + location.hash)) return;
+  if (typeof GameState === "undefined") return;
   var P = GameState.prototype;
+  var eArtefatto = function (c) { return c.type === "artefatto" || c.id === "artifact"; };
   var soloArtefatto = function (g) {
-    g.entities.forEach(function (e) {
-      e.hand = e.hand.filter(function (c) { return c.type === "artefatto" || c.id === "artifact"; });
-    });
+    g.entities.forEach(function (e) { e.hand = e.hand.filter(eArtefatto); });
   };
   // Toglie le carte appena arrivano: fine draft, fine turno e premi degli eventi
   ["_finishDraft", "endTurn", "resolveCardPick"].forEach(function (nome) {
@@ -18,9 +17,24 @@
       return r;
     };
   });
+  // Eventi ed effetti che fanno scartare una carta non possono togliere l'Artefatto
+  ["_resolveTileEvent", "_resolveEffect"].forEach(function (nome) {
+    var vera = P[nome];
+    P[nome] = function () {
+      var messi = this.entities.map(function (e) {
+        var a = e.hand.filter(eArtefatto);
+        e.hand = e.hand.filter(function (c) { return !eArtefatto(c); });
+        return { e: e, a: a };
+      });
+      try { return vera.apply(this, arguments); }
+      finally {
+        messi.forEach(function (m) {
+          if (m.a.length && !m.e.hand.some(eArtefatto)) m.e.hand = m.e.hand.concat(m.a);
+        });
+      }
+    };
+  });
   var stile = document.createElement("style");
   stile.textContent = "#mostrissimi-panel{display:none !important}";
   document.head.appendChild(stile);
-  var v = document.getElementById("app-version");
-  if (v) setTimeout(function () { v.textContent += " · PROVA"; }, 1000);
 })();
