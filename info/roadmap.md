@@ -1,6 +1,6 @@
 # Roadmap – Battle for Penumbra
 
-Aggiornato: 26 dicembre 2026 (versione v052)
+Aggiornato: 27 dicembre 2026 (versione v056, in anteprima)
 
 ## Fatto e pubblicato su `main`
 - Porting su giocondo4 (GitHub, Supabase, Cloudflare).
@@ -10,14 +10,24 @@ Aggiornato: 26 dicembre 2026 (versione v052)
 - Animazioni e suoni (`js/effetti.js`), spenti da Anti-epilessia / Audio.
 - Codex (`js/codex.js`): regole a racconto e carte.
 - Sicurezza Supabase e anti-pausa.
+- Correzione danni (`js/danni.js`): magie, trappole ed effetti di danno ora funzionano.
+- IA a punti (`js/ia.js`) con tre caratteri: equilibrato, aggressivo, prudente.
+- Vecchio setup spento (confermato da Francesco): sito e database eliminati, repo frazecc archiviato.
 
-## Da fare
-1. Rifinitura dei dialoghi (rimandata: per ora va bene).
-2. Rileggere le regole del Codex giocando.
-3. Spegnere il vecchio setup (solo con conferma esplicita).
+- v054: l'IA rispetta la nebbia di guerra e usa bene le maledizioni.
+- v055: il giocatore non può scegliere creature nascoste dalla nebbia.
+
+## In anteprima (da pubblicare)
+- v056: l'IA attacca i Caduti quando serve; numero di versione corretto ovunque.
+
+## Da fare (nulla di urgente)
+1. Provare i tre caratteri e ritoccare i punti.
+2. Rifinitura dei dialoghi.
+3. Rileggere le regole del Codex giocando.
+4. Far provare il gioco a un amico.
 
 ## Regole di lavoro
 - Le novità si mostrano prima (immagini o ramo `anteprima`), poi si pubblicano su `main` con l'ok.
 - Prima di toccare Supabase: spiegare impatto e rollback e aspettare il sì.
 - File consegnati in una cartella con data e ora. Nessuna modifica manuale per Francesco.
-- Niente pull request (il fork punterebbe al vecchio repo).
+- Niente pull request.

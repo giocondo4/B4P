@@ -17,8 +17,14 @@ window.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-// Numero di versione mostrato in alto (app.js resta alla 051)
+// Numero di versione: in alto e nei messaggi della cronaca (app.js resta alla 051)
 window.addEventListener("load", function () {
+  var VERSIONE = "v056";
   var v = document.getElementById("app-version");
-  if (v) v.textContent = "v055";
+  if (v) v.textContent = VERSIONE;
+  if (typeof GameState === "undefined") return;
+  var addLog = GameState.prototype.addLog;
+  GameState.prototype.addLog = function (msg, important) {
+    return addLog.call(this, String(msg).replace("(v051)", "(" + VERSIONE + ")"), important);
+  };
 });
