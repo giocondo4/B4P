@@ -18,7 +18,7 @@ Aggiornato: 27 dicembre 2026 (versione v056, in anteprima)
 - v055: il giocatore non può scegliere creature nascoste dalla nebbia.
 
 ## In anteprima (da pubblicare)
-- v056: l'IA attacca i Caduti quando serve; numero di versione corretto ovunque.
+- v056: l'IA attacca i Caduti quando serve; numero di versione corretto ovunque; modalità di prova senza carte (indirizzo con ?prova).
 
 ## Da fare (nulla di urgente)
 1. Provare i tre caratteri e ritoccare i punti.
