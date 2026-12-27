@@ -9,7 +9,7 @@
   var BASE = { uccide: 50, uccideArtefatto: 40, danno: 4, dannoArtefatto: 4, perde: -30, perdeArtefatto: -100,
     ferito: -1, feritoArtefatto: -4, verso: 4, versoArtefatto: 4, minaccia: -10, artefattoLontano: 6,
     artefattoEsposto: -40, scorta: 1, tempio: -8, centro: 1, esplora: 3, mana: 1, magiaArtefatto: 20,
-    portatorePV: 2, portatoreLontano: 1 };
+    uccideCaduto: 30, portatorePV: 2, portatoreLontano: 1 };
   var CARATTERI = [
     { nome: "equilibrato", w: {} },
     { nome: "aggressivo", w: { uccide: 70, uccideArtefatto: 80, danno: 6, dannoArtefatto: 8, perde: -20, verso: 5, versoArtefatto: 8, minaccia: -3, scorta: 0.5 } },
@@ -28,22 +28,29 @@
     var r = [];
     g.entities.forEach(function (e) {
       // Nebbia di guerra: come il giocatore, vede solo le creature nel suo campo visivo
-      if (e !== ai && !e.isFallen) e.field.forEach(function (u) { if (g.isUnitVisibleTo(ai, u)) r.push({ u: u, e: e }); });
+      if (e !== ai) e.field.forEach(function (u) { if (g.isUnitVisibleTo(ai, u)) r.push({ u: u, e: e }); });
     });
     return r;
+  }
+  // Un Caduto "serve" colpirlo se è vicino al proprio portatore dell'Artefatto o accanto a una propria creatura
+  function pericoloso(ai, f) {
+    return ai.field.some(function (x) {
+      return hexDistance(x.q, x.r, f.u.q, f.u.r) <= (x.instanceId === ai.artifactAttachedTo ? 2 : 1);
+    });
   }
   function valoreAttacco(ai, u, f, W) {
     var danno = Math.max(0, forza(u) - (f.u.shields || 0)), uccide = danno >= (f.u.currentHp || 1);
     var ritorno = uccide ? 0 : Math.max(0, forza(f.u) - (u.shields || 0)), muore = ritorno >= (u.currentHp || 1);
     var art = f.e.artifactAttachedTo === f.u.instanceId, mio = ai.artifactAttachedTo === u.instanceId;
-    var s = uccide ? W.uccide + (art ? W.uccideArtefatto : 0) : danno * (W.danno + (art ? W.dannoArtefatto : 0));
+    var s = uccide ? (f.e.isFallen && !pericoloso(ai, f) ? W.uccideCaduto : W.uccide) + (art ? W.uccideArtefatto : 0) : danno * (W.danno + (art ? W.dannoArtefatto : 0));
     return s + (muore ? W.perde + (mio ? W.perdeArtefatto : 0) : ritorno * (W.ferito + (mio ? W.feritoArtefatto : 0)));
   }
   function valorePosizione(ai, u, q, r, W, fs) {
     var mio = ai.artifactAttachedTo === u.instanceId, s = 0, vicino = 99, vicinoArt = 99, minaccia = 0;
     fs.forEach(function (f) {
       var x = hexDistance(q, r, f.u.q, f.u.r);
-      vicino = Math.min(vicino, x);
+      // I Caduti lontani non si inseguono; il portatore però li evita
+      if (!f.e.isFallen || mio) vicino = Math.min(vicino, x);
       if (f.e.artifactAttachedTo === f.u.instanceId) vicinoArt = Math.min(vicinoArt, x);
       if (x <= 1) minaccia = Math.max(minaccia, forza(f.u) >= (u.currentHp || 1) ? 1 : 0.4);
     });
@@ -83,7 +90,7 @@
   function maledici(g, ai, W) {
     if (fermo(g)) return;
     var proprie = ai.field.map(function (u) { return { u: u, e: ai }; });
-    var visibili = nemici(g, ai);
+    var visibili = nemici(g, ai).filter(function (f) { return !f.e.isFallen || pericoloso(ai, f); });
     var bersagli = function (c) { return /heal|shield|atk/.test(c.effectId) ? proprie : visibili; };
     var c = ai.hand.filter(function (c) { return c.type === "maledizione" && ai.canPay(costo(c)) && (!c.needsTarget || bersagli(c).length); })
       .sort(function (a, b) { return (b.cost || 0) - (a.cost || 0); })[0];
