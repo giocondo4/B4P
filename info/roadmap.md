@@ -1,6 +1,6 @@
 # Roadmap – Battle for Penumbra
 
-Aggiornato: 28 dicembre 2026 (versione v058, in anteprima)
+Aggiornato: 28 dicembre 2026 (versione v059, in anteprima)
 
 ## Fatto e pubblicato su `main`
 - Porting su giocondo4 (GitHub, Supabase, Cloudflare).
@@ -17,9 +17,10 @@ Aggiornato: 28 dicembre 2026 (versione v058, in anteprima)
 - v055: il giocatore non può scegliere creature nascoste dalla nebbia.
 - v056: l'IA attacca i Caduti quando serve; numero di versione corretto ovunque.
 - v057: carte disattivate per tutti (resta l'Artefatto), in attesa di rivedere la meccanica (`js/prova.js`).
+- v058: tolta la scelta delle buste a inizio partita; sul telefono in verticale la mappa non scatta più quando compare "Annulla".
 
 ## In anteprima (da pubblicare)
-- v058: tolta la scelta delle buste a inizio partita; sul telefono in verticale la mappa non scatta più quando compare "Annulla".
+- v059: sul telefono in verticale la mappa non cambia più misura quando l'Artefatto lascia la mano.
 
 ## Da decidere
 - Nuova meccanica delle carte.

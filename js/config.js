@@ -19,7 +19,7 @@ window.addEventListener("DOMContentLoaded", function () {
 
 // Numero di versione: in alto e nei messaggi della cronaca (app.js resta alla 051)
 window.addEventListener("load", function () {
-  var VERSIONE = "v058";
+  var VERSIONE = "v059";
   var v = document.getElementById("app-version");
   if (v) v.textContent = VERSIONE;
   if (typeof GameState === "undefined") return;
@@ -29,10 +29,11 @@ window.addEventListener("load", function () {
   };
 });
 
-// Telefono in verticale: "Annulla" galleggia sopra il tasto Termina, così la mappa non cambia misura
+// Telefono in verticale: la riga delle carte ha altezza fissa e "Annulla" galleggia, così la mappa non cambia misura
 (function () {
   var s = document.createElement("style");
   s.textContent = "@media (orientation: portrait) {" +
+    "html.mobile-on #game-hand { height: 126px; box-sizing: border-box; }" +
     "html.mobile-on #game-bottombar { position: relative; }" +
     "html.mobile-on #btn-cancel-action { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); z-index: 5; white-space: nowrap; background: #1b1622; }" +
     "}";
