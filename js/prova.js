@@ -45,6 +45,12 @@
     }
     return r;
   };
+  // Eventi delle caselle spenti (in attesa di rivederli); il teletrasporto resta
+  P._collectEventOptions = function () { return []; };
+  // Niente messaggi del draft: si entra subito in partita
+  if (typeof window.showDraftAtmosphere === "function") {
+    window.showDraftAtmosphere = function (messaggio, poi) { if (poi) poi(); };
+  }
   var stile = document.createElement("style");
   stile.textContent = "#mostrissimi-panel{display:none !important}";
   document.head.appendChild(stile);

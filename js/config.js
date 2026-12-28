@@ -19,7 +19,7 @@ window.addEventListener("DOMContentLoaded", function () {
 
 // Numero di versione: in alto e nei messaggi della cronaca (app.js resta alla 051)
 window.addEventListener("load", function () {
-  var VERSIONE = "v059";
+  var VERSIONE = "v060";
   var v = document.getElementById("app-version");
   if (v) v.textContent = VERSIONE;
   if (typeof GameState === "undefined") return;
