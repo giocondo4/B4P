@@ -10,7 +10,7 @@ window.PENUMBRA_CONFIG = {
 
 // Carica correzione IA, animazioni, suoni e Codex dopo gli altri script
 window.addEventListener("DOMContentLoaded", function () {
-  ["js/danni.js", "js/ia.js", "js/effetti.js", "js/codex.js", "js/prova.js"].forEach(function (src) {
+  ["js/danni.js", "js/ia.js", "js/effetti.js", "js/codex.js", "js/prova.js", "js/esplorazione.js"].forEach(function (src) {
     var s = document.createElement("script");
     s.src = src;
     document.body.appendChild(s);
@@ -19,7 +19,7 @@ window.addEventListener("DOMContentLoaded", function () {
 
 // Numero di versione: in alto e nei messaggi della cronaca (app.js resta alla 051)
 window.addEventListener("load", function () {
-  var VERSIONE = "v060";
+  var VERSIONE = "v061";
   var v = document.getElementById("app-version");
   if (v) v.textContent = VERSIONE;
   if (typeof GameState === "undefined") return;

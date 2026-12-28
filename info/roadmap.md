@@ -1,6 +1,6 @@
 # Roadmap – Battle for Penumbra
 
-Aggiornato: 28 dicembre 2026 (versione v060)
+Aggiornato: 28 dicembre 2026 (versione v061)
 
 ## Fatto e pubblicato su `main`
 - Porting su giocondo4 (GitHub, Supabase, Cloudflare).
@@ -20,6 +20,7 @@ Aggiornato: 28 dicembre 2026 (versione v060)
 - v058: tolta la scelta delle buste a inizio partita; sul telefono in verticale la mappa non scatta più quando compare "Annulla".
 - v059: sul telefono in verticale la mappa non cambia più misura quando l'Artefatto lascia la mano.
 - v060: tolti i messaggi del draft e gli eventi delle caselle (in attesa di rivederli).
+- v061: ogni giocatore ha le proprie caselle esplorate (`js/esplorazione.js`). I Caduti non le usano: inseguono chi vedono entro 2 caselle, altrimenti vagano.
 
 ## Da decidere
 - Nuova meccanica delle carte.
