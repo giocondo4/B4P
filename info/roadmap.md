@@ -1,6 +1,6 @@
 # Roadmap – Battle for Penumbra
 
-Aggiornato: 27 dicembre 2026 (versione v058, in anteprima)
+Aggiornato: 28 dicembre 2026 (versione v058, in anteprima)
 
 ## Fatto e pubblicato su `main`
 - Porting su giocondo4 (GitHub, Supabase, Cloudflare).
@@ -19,10 +19,7 @@ Aggiornato: 27 dicembre 2026 (versione v058, in anteprima)
 - v057: carte disattivate per tutti (resta l'Artefatto), in attesa di rivedere la meccanica (`js/prova.js`).
 
 ## In anteprima (da pubblicare)
-- v058: tolta la scelta delle buste a inizio partita.
-
-## Da sistemare
-- Da PC la visuale si sposta verso il centro quando si seleziona qualcosa: non riprodotto, servono dettagli.
+- v058: tolta la scelta delle buste a inizio partita; sul telefono in verticale la mappa non scatta più quando compare "Annulla".
 
 ## Da decidere
 - Nuova meccanica delle carte.
