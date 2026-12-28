@@ -19,7 +19,7 @@ window.addEventListener("DOMContentLoaded", function () {
 
 // Numero di versione: in alto e nei messaggi della cronaca (app.js resta alla 051)
 window.addEventListener("load", function () {
-  var VERSIONE = "v057";
+  var VERSIONE = "v058";
   var v = document.getElementById("app-version");
   if (v) v.textContent = VERSIONE;
   if (typeof GameState === "undefined") return;
@@ -28,3 +28,13 @@ window.addEventListener("load", function () {
     return addLog.call(this, String(msg).replace("(v051)", "(" + VERSIONE + ")"), important);
   };
 });
+
+// Telefono in verticale: "Annulla" galleggia sopra il tasto Termina, così la mappa non cambia misura
+(function () {
+  var s = document.createElement("style");
+  s.textContent = "@media (orientation: portrait) {" +
+    "html.mobile-on #game-bottombar { position: relative; }" +
+    "html.mobile-on #btn-cancel-action { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); z-index: 5; white-space: nowrap; background: #1b1622; }" +
+    "}";
+  document.head.appendChild(s);
+})();

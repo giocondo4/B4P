@@ -34,6 +34,17 @@
       }
     };
   });
+  // Niente scelta delle buste: senza carte si parte subito
+  var avviaDraft = P.startDraft;
+  P.startDraft = function () {
+    var r = avviaDraft.apply(this, arguments);
+    for (var n = 0; n < 30 && this.phase === "draft"; n++) {
+      var chi = this.getDraftCurrentPicker();
+      if (!chi) break;
+      if (chi.isHuman) this.draftPickPack(0); else this._processAIDraftPacks();
+    }
+    return r;
+  };
   var stile = document.createElement("style");
   stile.textContent = "#mostrissimi-panel{display:none !important}";
   document.head.appendChild(stile);
