@@ -19,6 +19,16 @@
     var g = this, a = arguments;
     return conLeSue(g, e, function () { return scoperta.apply(g, a); });
   };
+  // Ci si muove solo fin dove si vede (i Caduti restano al loro passo singolo)
+  var raggiunge = P.getReachableCells;
+  P.getReachableCells = function (unit, entity) {
+    var r = raggiunge.apply(this, arguments), g = this;
+    if (entity && !entity.isFallen) r.cells.forEach(function (info, key) {
+      var k = key.split(",").map(Number);
+      if (!g.isVisibleTo(entity, k[0], k[1])) r.cells.delete(key);
+    });
+    return r;
+  };
   // A fine turno (e all'uscita dal teletrasporto) si segnano le caselle delle proprie creature
   ["endTurn", "completeTeleportStep"].forEach(function (nome) {
     var vera = P[nome];

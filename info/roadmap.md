@@ -1,6 +1,6 @@
 # Roadmap – Battle for Penumbra
 
-Aggiornato: 28 dicembre 2026 (versione v061)
+Aggiornato: 29 dicembre 2026 (versione v062)
 
 ## Fatto e pubblicato su `main`
 - Porting su giocondo4 (GitHub, Supabase, Cloudflare).
@@ -8,7 +8,6 @@ Aggiornato: 28 dicembre 2026 (versione v061)
 - Telefono: verticale e orizzontale, tasto Info, lente per lo zoom.
 - Finestre di gioco con bende di mummia.
 - Animazioni e suoni (`js/effetti.js`), spenti da Anti-epilessia / Audio.
-- Codex (`js/codex.js`): regole a racconto e carte.
 - Sicurezza Supabase e anti-pausa.
 - Correzione danni (`js/danni.js`): magie, trappole ed effetti di danno ora funzionano.
 - IA a punti (`js/ia.js`) con tre caratteri: equilibrato, aggressivo, prudente.
@@ -21,13 +20,12 @@ Aggiornato: 28 dicembre 2026 (versione v061)
 - v059: sul telefono in verticale la mappa non cambia più misura quando l'Artefatto lascia la mano.
 - v060: tolti i messaggi del draft e gli eventi delle caselle (in attesa di rivederli).
 - v061: ogni giocatore ha le proprie caselle esplorate (`js/esplorazione.js`). I Caduti non le usano: inseguono chi vedono entro 2 caselle, altrimenti vagano.
+- v062: ci si muove solo nelle caselle visibili (niente più "buco" che rivela nemici nascosti); Codex riscritto con le sole regole in vigore.
 
 ## Da decidere
 - Nuova meccanica delle carte.
 - Nuovi eventi delle caselle.
-- Codex: parla ancora di carte ed eventi.
 - Spazio vuoto sotto la mappa sul telefono, a carte spente: si può dare alla mappa.
-- Caselle di movimento al buio: quella occupata da un nemico nascosto non si illumina e lo fa intuire.
 
 ## Da fare (nulla di urgente)
 1. Provare i tre caratteri e ritoccare i punti.
