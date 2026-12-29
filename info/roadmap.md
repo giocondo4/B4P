@@ -1,6 +1,6 @@
 # Roadmap – Battle for Penumbra
 
-Aggiornato: 29 dicembre 2026 (versione v062)
+Aggiornato: 29 dicembre 2026 (versione v063)
 
 ## Fatto e pubblicato su `main`
 - Porting su giocondo4 (GitHub, Supabase, Cloudflare).
@@ -21,11 +21,13 @@ Aggiornato: 29 dicembre 2026 (versione v062)
 - v060: tolti i messaggi del draft e gli eventi delle caselle (in attesa di rivederli).
 - v061: ogni giocatore ha le proprie caselle esplorate (`js/esplorazione.js`). I Caduti non le usano: inseguono chi vedono entro 2 caselle, altrimenti vagano.
 - v062: ci si muove solo nelle caselle visibili (niente più "buco" che rivela nemici nascosti); Codex riscritto con le sole regole in vigore.
+- v063: meno avvisi sopra la mappa; in orizzontale la conferma del movimento è una striscia in fondo.
 
 ## Da decidere
 - Nuova meccanica delle carte.
 - Nuovi eventi delle caselle.
 - Spazio vuoto sotto la mappa sul telefono, a carte spente: si può dare alla mappa.
+- PC con finestra bassa: mostra l'impaginazione da telefono.
 
 ## Da fare (nulla di urgente)
 1. Provare i tre caratteri e ritoccare i punti.
