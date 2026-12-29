@@ -4,7 +4,7 @@ Aggiornato: 29 dicembre 2026. GitHub, Supabase e Cloudflare usano l'email battle
 
 ## Repository
 - github.com/giocondo4/B4P (fork di frazecc/battle4penumbra, ora archiviato).
-- `main` = sito vero; `anteprima` = prove; `grafica` è superato.
+- `main` = sito vero; `anteprima` = prove; `versione-2.0` = copia di salvataggio; `grafica` è superato.
 
 ## Supabase (hvkrelczhrntnvxksiee, eu-central-1)
 - Login email, "Confirm email" spento, password minima 6.

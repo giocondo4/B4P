@@ -13,8 +13,8 @@
 - File consegnati in una cartella con data e ora di creazione.
 
 ## Stato
+Online la **2.0** (`main`), pubblicata il 29 dicembre 2026. Copia di salvataggio nel ramo `versione-2.0`: non modificarlo.
 La 2.0 è la base da cui "iniziare a costruire veramente". Per Francesco il gioco attuale è perfetto così.
-Controllare quale versione mostra `main` (in `js/config.js`).
 
 ## Dove stanno le cose
 - GitHub `giocondo4/B4P`. Cloudflare Workers `b4p` (pubblica a ogni push su `main`). Supabase `hvkrelczhrntnvxksiee`.
