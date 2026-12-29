@@ -1,10 +1,10 @@
 # Infrastruttura – Battle for Penumbra
 
-Aggiornato: 26 dicembre 2026. GitHub, Supabase e Cloudflare usano l'email battle4pen@gmail.com.
+Aggiornato: 29 dicembre 2026. GitHub, Supabase e Cloudflare usano l'email battle4pen@gmail.com.
 
 ## Repository
-- github.com/giocondo4/B4P (fork di frazecc/battle4penumbra, che resta intatto).
-- Ramo di prova: `anteprima`. Il ramo `grafica` è superato.
+- github.com/giocondo4/B4P (fork di frazecc/battle4penumbra, ora archiviato).
+- `main` = sito vero; `anteprima` = prove; `grafica` è superato.
 
 ## Supabase (hvkrelczhrntnvxksiee, eu-central-1)
 - Login email, "Confirm email" spento, password minima 6.
@@ -16,8 +16,3 @@ Aggiornato: 26 dicembre 2026. GitHub, Supabase e Cloudflare usano l'email battle
 - https://b4p.battle4pen.workers.dev, pubblicato a ogni push su `main`.
 - Anti-pausa: `worker/anti-pausa.js`, cron `17 6 * * *`.
 - `_headers` impone no-cache; `.assetsignore` esclude info, worker e file di configurazione.
-
-## File aggiunti sopra il motore
-- `css/grafica.css`, `js/grafica.js`, `css/egitto.css`, `js/egitto.js`, `css/dialoghi.css`, `js/dialoghi.js`.
-- `js/effetti.js` e `js/codex.js`, caricati da `js/config.js` (che scrive anche la versione v052).
-- Il testo "Partita ripresa" riporta ancora v051 (da `app.js`).
