@@ -9,7 +9,7 @@ window.PENUMBRA_CONFIG = {
 };
 
 // Versione del gioco (mostrata in alto e nella cronaca)
-window.PENUMBRA_VERSIONE = "v2.0";
+window.PENUMBRA_VERSIONE = "v2.0.1";
 
 // Moduli caricati dopo il motore
 window.addEventListener("DOMContentLoaded", function () {
