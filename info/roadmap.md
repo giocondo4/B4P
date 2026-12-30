@@ -1,6 +1,6 @@
 # Roadmap – Battle for Penumbra
 
-Aggiornato: 29 dicembre 2026 (versione 2.0)
+Aggiornato: 30 dicembre 2026 (versione 2.0.1)
 
 ## 2.0 – la base
 - Mappa esagonale, nebbia di guerra, esplorazione separata per giocatore.
@@ -9,6 +9,7 @@ Aggiornato: 29 dicembre 2026 (versione 2.0)
 - IA con tre caratteri, stesse regole del giocatore.
 - Accesso, salvataggio, Codex, grafica per PC e telefono.
 - Carte, buste ed eventi spenti.
+- 2.0.1: riordino dei documenti (gioco invariato).
 
 ## Da fare
 1. Partite di prova, anche con persone nuove: durata, fine partita, dubbi.
