@@ -1,6 +1,6 @@
 # Roadmap – Battle for Penumbra
 
-Aggiornato: 31 dicembre 2026 (versione 2.1.0)
+Aggiornato: 31 dicembre 2026 (versione 2.1.1)
 
 ## 2.0 – la base
 - Mappa esagonale, nebbia di guerra, esplorazione separata per giocatore.
@@ -16,6 +16,9 @@ Aggiornato: 31 dicembre 2026 (versione 2.1.0)
 - Mana massimo 6 per tutti (l'Artefatto non si può più rimettere alla terza perdita).
 - Tasto d'inizio "Nasci nuovamente"; "Copia tutto il log" nelle impostazioni.
 - Simulazioni tra IA: entro 100 giri finiscono circa 2 partite su 10 con 4 Templi attivi.
+
+## 2.1.1
+- Niente attacco passando da una casella inesplorata (giocatore e IA).
 
 ## Da fare
 1. Partite di prova, anche con persone nuove: durata, fine partita, dubbi.

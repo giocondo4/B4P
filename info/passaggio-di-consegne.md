@@ -13,7 +13,7 @@
 - File consegnati in una cartella con data e ora di creazione.
 
 ## Stato
-Online la **2.1.0** (`main`), pubblicata il 31 dicembre 2026 (dettagli in `info/roadmap.md`). Copia della 2.0 nel ramo `versione-2.0`: non modificarlo.
+Online la **2.1.1** (`main`), pubblicata il 31 dicembre 2026 (dettagli in `info/roadmap.md`). Copia della 2.0 nel ramo `versione-2.0`: non modificarlo.
 La 2.0 è la base da cui "iniziare a costruire veramente".
 
 ## Dove stanno le cose
@@ -21,7 +21,7 @@ La 2.0 è la base da cui "iniziare a costruire veramente".
 - Struttura dei file: `readme.md`.
 
 ## Come provare
-- Simulazioni in Node caricando `data, game, danni, ia, regole-spente, esplorazione, regole-nuove`; browser con Playwright su un server locale.
+- Simulazioni in Node caricando `data, game, danni, ia, regole-spente, esplorazione, regole-nuove, attacco`; browser con Playwright su un server locale.
 - Gli script di prova restano nella vecchia chat: vanno ricreati.
 - Il sito vero non è raggiungibile dall'ambiente di prova: la pubblicazione si controlla dalle distribuzioni di Cloudflare.
 
