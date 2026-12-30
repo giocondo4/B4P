@@ -1,4 +1,4 @@
-// Carte, buste ed eventi spenti (in attesa delle nuove regole): in mano resta solo l'Artefatto, per tutti.
+// Carte, buste, eventi e tessere evento spenti (in attesa delle nuove regole): in mano resta solo l'Artefatto, per tutti.
 // Per riaccenderli basta togliere "js/regole-spente.js" dall'elenco in js/config.js.
 (function () {
   "use strict";
@@ -51,7 +51,22 @@
   if (typeof window.showDraftAtmosphere === "function") {
     window.showDraftAtmosphere = function (messaggio, poi) { if (poi) poi(); };
   }
-  var stile = document.createElement("style");
-  stile.textContent = "#mostrissimi-panel{display:none !important}";
-  document.head.appendChild(stile);
+  // Niente tessere evento sulla mappa: restano solo Portali e Circoli (oltre ad Altare, Templi e Montagne)
+  var resta = function (tipo) { return tipo === "teletrasporto" || tipo === "circolo"; };
+  var spiana = function (zone) {
+    Object.keys(zone || {}).forEach(function (k) {
+      if (!resta(zone[k].type)) { CELL_TYPE.set(k, "plain"); delete zone[k]; }
+    });
+    return zone;
+  };
+  if (typeof generateSpecialZones === "function") {
+    var genera = generateSpecialZones;
+    window.generateSpecialZones = function () { return spiana(genera.apply(this, arguments)); };
+    var carica = GameState.fromSaveData;
+    GameState.fromSaveData = function () {
+      var g = carica.apply(this, arguments);
+      spiana(g.specialZones);
+      return g;
+    };
+  }
 })();

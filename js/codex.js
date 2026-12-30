@@ -4,7 +4,7 @@
   var SEZIONI = [
     ["Come si vince", "Vince chi resta l’ultima entità non Caduta. Se alla fine del tuo turno il tuo <b>Artefatto</b> non è sul campo, diventi un Caduto."],
     ["Turno e mana", "A ogni tuo turno il mana massimo cresce di 1, fino a un massimo di 6, e si ricarica. Le tue creature avvizzite si risvegliano."],
-    ["Spirito del Tempio", "È la tua creatura e cresce col passare dei giri: vita pari al numero del giro, attacco di 1 in meno (al terzo giro: 2 attacco, 3 vita). Compare sul tuo Tempio all’inizio del turno. Se il Tempio è occupato da una tua creatura, puoi scegliere se sacrificarla per lo Spirito. Se c’è un nemico, o chi porta l’Artefatto, non compare."],
+    ["Spirito del Tempio", "È la tua creatura e cresce col passare dei giri: vita pari al numero del giro, attacco di 1 in meno (al terzo giro: 2 attacco, 3 vita), fino a un massimo di 6/6. Compare sul tuo Tempio all’inizio del turno. Se il Tempio è occupato da una tua creatura, puoi scegliere se sacrificarla per lo Spirito. Se c’è un nemico, o chi porta l’Artefatto, non compare."],
     ["L’Artefatto", "Costa 0 e si lega a una tua creatura. Se chi lo porta muore, torna in mano e costa 3 mana in più."],
     ["Muoversi", "Per ogni creatura il primo passo del turno è gratis, ogni altro passo costa 1 mana. Ti muovi solo nelle caselle che vedi. Non si attraversano le Montagne né le altre creature. Una casella non ancora esplorata può essere solo l’ultima del movimento."],
     ["Avvizzimento", "Chi finisce il movimento in una casella che non hai ancora esplorato diventa avvizzito: per quel turno non si muove e non attacca più."],
@@ -12,6 +12,7 @@
     ["Nebbia di guerra", "Vedi fino a 2 caselle di distanza dalle tue creature e dal tuo Tempio. Il resto è nero, anche se ci sei già stato."],
     ["Esplorare", "Una casella è <b>esplorata</b> quando una tua creatura ci finisce il turno. Ognuno ha le sue: quelle degli avversari non valgono per te. Le caselle in vista ma non esplorate mostrano un “?”."],
     ["Portali", "Se finisci il turno su un portale, la creatura viene spostata a un altro portale e deve fare un passo."],
+    ["Mostrissimi", "Porta una tua creatura sull’Altare, tocca <b>Evoca</b> sulla carta e scegli le altre creature da sacrificare: il numero è scritto sulla carta. Chi porta l’Artefatto non si può sacrificare. Il Mostrissimo nasce sull’Altare e si muove dal turno dopo. Uno solo per turno."],
     ["I Caduti", "Se vedono una creatura entro 2 caselle la inseguono e la attaccano, altrimenti vagano a caso. Fanno un solo passo per volta."],
     ["Il Cadutissimo", "Se un Caduto sta sull’Altare al centro (o su un Circolo Rituale scoperto) e tutte le caselle intorno sono occupate da Caduti, tutti i Caduti spariscono e nasce una creatura potentissima, visibile a tutti."]
   ];
