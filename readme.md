@@ -12,6 +12,22 @@ Online: https://b4p.battle4pen.workers.dev
 - Unica creatura evocabile: lo Spirito del Tempio. Restano Artefatto, Portali, Caduti e Cadutissimo.
 - Spenti, in attesa di nuove regole: carte, buste iniziali, eventi delle caselle.
 
+## Mappa
+- Templi fissi: Cielo (-6,4), Luna (-2,-4), Guerra (2,4), Acqua (6,-4). Altare al centro (0,0).
+- Montagne invalicabili, 3 Portali, 1–2 Circoli rituali.
+
+## Accesso, salvataggio e interfaccia
+- Si scrive solo il nome (es. `fra` diventa `fra@test.local`).
+- Frasi di gioco da mantenere: "Riconosco questa presenza… sei tu?" (Sono io / Non sono io), "RIPRENDO le mie spoglie", "ABBANDONO quel frammento e ne impianto un altro".
+- La partita si salva durante il gioco, con uno stato unico per partita (pensato anche per un futuro giocatore contro giocatore).
+- Creature sulla mappa: mini-carta senza nome, attacco a sinistra, vita a destra. Il "?" non svela cosa c'è sotto.
+
+## Preferenze di Francesco
+- Niente guide o file su Supabase se non servono davvero.
+- Ogni consegna in una cartella nuova con data e ora; una consegna fatta non si modifica.
+- A ogni consegna si aggiornano versione e documenti, così una chat nuova capisce tutto senza la cronologia.
+- L'elenco di tessere ed eventi deve riportare ciò che esiste davvero nel codice.
+
 ## Com'è fatto
 Sito statico (HTML, CSS, JavaScript), senza compilazione.
 
