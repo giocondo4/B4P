@@ -1,6 +1,6 @@
 # Roadmap – Battle for Penumbra
 
-Aggiornato: 30 dicembre 2026 (versione 2.0.1)
+Aggiornato: 31 dicembre 2026 (versione 2.1.0)
 
 ## 2.0 – la base
 - Mappa esagonale, nebbia di guerra, esplorazione separata per giocatore.
@@ -10,6 +10,12 @@ Aggiornato: 30 dicembre 2026 (versione 2.0.1)
 - Accesso, salvataggio, Codex, grafica per PC e telefono.
 - Carte, buste ed eventi spenti.
 - 2.0.1: riordino dei documenti (gioco invariato).
+
+## 2.1.0
+- Spirito del Tempio: vita = numero del giro, attacco = giro - 1.
+- Mana massimo 6 per tutti (l'Artefatto non si può più rimettere alla terza perdita).
+- Tasto d'inizio "Nasci nuovamente"; "Copia tutto il log" nelle impostazioni.
+- Simulazioni tra IA: entro 100 giri finiscono circa 2 partite su 10 con 4 Templi attivi.
 
 ## Da fare
 1. Partite di prova, anche con persone nuove: durata, fine partita, dubbi.

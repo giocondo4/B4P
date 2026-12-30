@@ -3,8 +3,8 @@
   "use strict";
   var SEZIONI = [
     ["Come si vince", "Vince chi resta l’ultima entità non Caduta. Se alla fine del tuo turno il tuo <b>Artefatto</b> non è sul campo, diventi un Caduto."],
-    ["Turno e mana", "A ogni tuo turno il mana massimo cresce di 1 e si ricarica. Le tue creature avvizzite si risvegliano."],
-    ["Spirito del Tempio", "È la tua creatura (1 attacco, 1 vita). Compare sul tuo Tempio all’inizio del turno. Se il Tempio è occupato da una tua creatura, puoi scegliere se sacrificarla per lo Spirito. Se c’è un nemico, o chi porta l’Artefatto, non compare."],
+    ["Turno e mana", "A ogni tuo turno il mana massimo cresce di 1, fino a un massimo di 6, e si ricarica. Le tue creature avvizzite si risvegliano."],
+    ["Spirito del Tempio", "È la tua creatura e cresce col passare dei giri: vita pari al numero del giro, attacco di 1 in meno (al terzo giro: 2 attacco, 3 vita). Compare sul tuo Tempio all’inizio del turno. Se il Tempio è occupato da una tua creatura, puoi scegliere se sacrificarla per lo Spirito. Se c’è un nemico, o chi porta l’Artefatto, non compare."],
     ["L’Artefatto", "Costa 0 e si lega a una tua creatura. Se chi lo porta muore, torna in mano e costa 3 mana in più."],
     ["Muoversi", "Per ogni creatura il primo passo del turno è gratis, ogni altro passo costa 1 mana. Ti muovi solo nelle caselle che vedi. Non si attraversano le Montagne né le altre creature. Una casella non ancora esplorata può essere solo l’ultima del movimento."],
     ["Avvizzimento", "Chi finisce il movimento in una casella che non hai ancora esplorato diventa avvizzito: per quel turno non si muove e non attacca più."],

@@ -1,15 +1,15 @@
-# Battle for Penumbra 2.0
+# Battle for Penumbra 2.1
 
 Gioco di strategia a turni nel browser, su mappa esagonale: 1 giocatore contro 3 Templi (IA o Caduti).
 Online: https://b4p.battle4pen.workers.dev
 
 ## Regole in vigore
 - Vince chi resta l'ultima entità non Caduta. Chi finisce il turno senza il proprio Artefatto in campo diventa un Caduto.
-- Mana: cresce di 1 a turno. Primo passo di ogni creatura gratis, poi 1 mana a passo.
+- Mana: cresce di 1 a turno, massimo 6. Primo passo di ogni creatura gratis, poi 1 mana a passo.
 - Ci si muove solo nelle caselle visibili (2 caselle dalle proprie creature e dal proprio Tempio).
 - Attacco: si tocca il nemico; la creatura lo raggiunge e colpisce.
 - Ognuno ha le proprie caselle esplorate; finire il movimento in una casella nuova ferma la creatura.
-- Unica creatura evocabile: lo Spirito del Tempio. Restano Artefatto, Portali, Caduti e Cadutissimo.
+- Unica creatura evocabile: lo Spirito del Tempio (vita = numero del giro, attacco = giro - 1). Restano Artefatto, Portali, Caduti e Cadutissimo.
 - Spenti, in attesa di nuove regole: carte, buste iniziali, eventi delle caselle.
 
 ## Mappa
@@ -45,6 +45,7 @@ Sito statico (HTML, CSS, JavaScript), senza compilazione.
 | `js/regole-spente.js` | spegne carte, buste ed eventi |
 | `js/esplorazione.js` | esplorazione per giocatore, movimento solo dove si vede |
 | `js/interfaccia.js` | avvisi e impaginazione su telefono |
+| `js/regole-nuove.js` | regole 2.1 (Spirito, mana), tasto d'inizio, copia del log |
 | `worker/anti-pausa.js` | evita che il database vada in pausa |
 
 ## Documenti
