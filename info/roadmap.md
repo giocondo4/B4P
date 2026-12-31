@@ -1,6 +1,6 @@
 # Roadmap – Battle for Penumbra
 
-Aggiornato: 31 dicembre 2026 (versione 2.3.1)
+Aggiornato: 31 dicembre 2026 (versione 2.3.2)
 
 ## 2.0 – la base
 - Mappa esagonale, nebbia di guerra, esplorazione separata per giocatore.
@@ -33,6 +33,9 @@ Aggiornato: 31 dicembre 2026 (versione 2.3.1)
 ## 2.3.1
 - La corona sacrificata torna in mano (costa 3 in più) e il turno resta aperto per rimetterla.
 - "Muovi" è spento se la creatura non può muoversi (già mossa e senza mana).
+
+## 2.3.2
+- Sull'Altare con meno di 5 creature il gioco spiega perché non si può evocare.
 
 ## Da fare
 1. Partite di prova, anche con persone nuove: durata, fine partita, dubbi.
