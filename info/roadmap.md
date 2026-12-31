@@ -1,6 +1,6 @@
 # Roadmap – Battle for Penumbra
 
-Aggiornato: 31 dicembre 2026 (versione 2.3.0)
+Aggiornato: 31 dicembre 2026 (versione 2.3.1)
 
 ## 2.0 – la base
 - Mappa esagonale, nebbia di guerra, esplorazione separata per giocatore.
@@ -28,7 +28,11 @@ Aggiornato: 31 dicembre 2026 (versione 2.3.0)
 ## 2.3.0
 - Teletrasporto automatico: esce da sé in una casella a caso accanto a un altro portale.
 - Mostrissimi con l'evento sull'Altare a fine turno: domanda, scelta, sacrifici, evocazione sull'Altare o sul proprio Tempio.
-- Si può sacrificare chi porta l'Artefatto: l'Artefatto passa al Mostrissimo.
+- Si può sacrificare chi porta l'Artefatto.
+
+## 2.3.1
+- La corona sacrificata torna in mano (costa 3 in più) e il turno resta aperto per rimetterla.
+- "Muovi" è spento se la creatura non può muoversi (già mossa e senza mana).
 
 ## Da fare
 1. Partite di prova, anche con persone nuove: durata, fine partita, dubbi.

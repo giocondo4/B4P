@@ -1,6 +1,6 @@
 // Mostrissimi 2.2: una carta di prova sempre disponibile.
 // Evento sull'Altare a fine turno: serve una propria creatura sull'Altare e i sacrifici scritti sulla carta
-// (quella compresa). Si può sacrificare anche chi porta l'Artefatto: l'Artefatto passa al Mostrissimo.
+// (quella compresa). Si può sacrificare anche chi porta l'Artefatto: l'Artefatto torna in mano (costa 3 di più).
 // Il Mostrissimo nasce sull'Altare o sul proprio Tempio. Stesse regole per giocatore e IA.
 (function () {
   "use strict";
@@ -8,7 +8,7 @@
   var P = GameState.prototype;
   var CARTA = { id: "ms_prova", name: "Colosso di Sabbia", type: "mostrissimo", color: "yellow", cost: 0,
     sacrifice: 5, atk: 5, hp: 5, effectId: null,
-    effect: "Come si evoca: finisci il turno con una tua creatura sull'Altare e almeno 5 creature, poi accetta l'evento sull'Altare. Sacrifica 5 creature (quella sull'Altare compresa): il Colosso nasce sull'Altare o sul tuo Tempio. Se sacrifichi chi porta l'Artefatto, l'Artefatto passa al Colosso." };
+    effect: "Come si evoca: finisci il turno con una tua creatura sull'Altare e almeno 5 creature, poi accetta l'evento sull'Altare. Sacrifica 5 creature (quella sull'Altare compresa): il Colosso nasce sull'Altare o sul tuo Tempio. Se sacrifichi chi porta l'Artefatto, la corona torna in mano e costa 3 mana in più." };
   MOSTRISSIMI.splice(0, MOSTRISSIMI.length, CARTA);
 
   var creatura = function (u) { return u.type === "mostro" || u.type === "mostrissimo" || u.id === "token_free"; };
@@ -22,18 +22,20 @@
     return !occ || vittime.indexOf(occ) >= 0 ? p : null;
   }
 
+  var porta = function (e, vittime) { return vittime.some(function (u) { return u.instanceId === e.artifactAttachedTo; }); };
+  var carta = function (e) { return e.hand.find(function (c) { return c.id === "artifact" || c.type === "artefatto"; }); };
+  // Quanto costerà rimettere la corona dopo averla sacrificata
+  var nuovoCosto = function (e) { var a = e.artifact || {}; return (a.currentCost !== undefined ? a.currentCost : a.cost || 0) + 3; };
+
   function nasce(g, e, m, vittime, dove) {
-    var portava = vittime.some(function (u) { return u.instanceId === e.artifactAttachedTo; });
-    if (portava) { e.artifactAttachedTo = null; vittime.forEach(function (u) { u.hasArtifact = false; }); }
     vittime.forEach(function (u) { g.addLog("Sacrificato: " + u.name + " su (" + u.q + "," + u.r + ")"); g._destroyUnit(u); });
     var unit = Object.assign({}, m, { instanceId: m.id + "_" + e.id + "_" + g.turnNumber + "_" + Math.random().toString(36).slice(2, 6),
       q: dove[0], r: dove[1], currentHp: m.hp, shields: 0, ownerId: e.id, permanentAtkBonus: 0, movedThisTurn: false, isWithered: true });
     e.field.push(unit);
-    if (portava) e.artifactAttachedTo = unit.instanceId;
     g._revealAround(e, unit.q, unit.r, 2);
     g.addLog(e.name + " evoca " + m.name + (dove[0] === 0 && dove[1] === 0 ? " sull'Altare!" : " sul proprio Tempio!"), true);
-    if (portava) g.addLog("L'Artefatto passa a " + m.name + ".", true);
     if (g._checkCadutissimoSites) g._checkCadutissimoSites();
+    return unit;
   }
 
   // ---------- Finestre dell'evento (giocatore) ----------
@@ -91,14 +93,25 @@
   }
   function dove(g, e, m) {
     var vittime = g.sacrifici.slice(), t = tempio(g, e, vittime);
-    var evoca = function (cella) { azzera(g); nasce(g, e, m, vittime, cella); chiudiTurno(g, e); };
+    var corona = porta(e, vittime), costo = corona ? nuovoCosto(e) : 0;
+    var evoca = function (cella) {
+      azzera(g); nasce(g, e, m, vittime, cella);
+      if (!corona) { chiudiTurno(g, e); return; }
+      // La corona è in mano: il turno resta aperto per rimetterla
+      g.evAltare = null; g.altareDeciso = g.turnNumber;
+      g.addLog("La corona è tornata in mano (costo " + costo + "): rimettila su una creatura, poi premi Termina.", true);
+      aggiorna();
+      finestra("La corona è tornata in mano", "Rimettila su una creatura (costa " + costo + " mana) e poi premi Termina.", [["Ho capito", function () {}]]);
+    };
     g.sacrificeMode = false;
-    if (!t) { evoca([0, 0]); return; }
     aggiorna();
-    finestra("Dove lo evochi?", m.name, [
-      ["Sull'Altare", function () { evoca([0, 0]); }],
-      ["Sul mio Tempio", function () { evoca(t); }]
-    ]);
+    var testo = m.name;
+    if (corona) testo += "<br><br>Sacrifichi la corona: torna in mano e costa " + costo + " mana." +
+      (e.mana < costo ? "<br><b style='color:#ff8a65'>Hai solo " + e.mana + " mana: non potrai rimetterla e diventerai un Caduto.</b>" : "");
+    var scelte = [["Sull'Altare", function () { evoca([0, 0]); }]];
+    if (t) scelte.push(["Sul mio Tempio", function () { evoca(t); }]);
+    scelte.push(["Annulla", function () { chiudiTurno(g, e); }]);
+    finestra("Dove lo evochi?", testo, scelte);
   }
 
   P.sacrificeUnitForMostrissimo = function (unit) {
@@ -148,8 +161,11 @@
         return (a.instanceId === art) - (b.instanceId === art) || (a.atk + a.currentHp) - (b.atk + b.currentHp);
       });
       var vittime = [alt].concat(altre.slice(0, m.sacrifice - 1));
-      var t = vittime.some(function (u) { return u.instanceId === art; }) && tempio(g, e, vittime);
-      nasce(g, e, m, vittime, t || [0, 0]);
+      var corona = porta(e, vittime);
+      // sacrifica la corona solo se poi può rimetterla
+      if (corona && e.mana < nuovoCosto(e)) return false;
+      var unit = nasce(g, e, m, vittime, [0, 0]);
+      if (corona && carta(e)) { g.selectedCard = carta(e); g.attachMode = true; g.attachArtifactToUnit(unit.instanceId); }
       return true;
     });
   }

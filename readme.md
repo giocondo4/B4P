@@ -10,7 +10,7 @@ Online: https://b4p.battle4pen.workers.dev
 - Attacco: si tocca il nemico; la creatura lo raggiunge e colpisce, ma non passando da caselle inesplorate.
 - Ognuno ha le proprie caselle esplorate; finire il movimento in una casella nuova ferma la creatura.
 - Unica creatura evocabile: lo Spirito del Tempio (vita = numero del giro, attacco = giro - 1, massimo 6/6). Restano Artefatto, Portali, Caduti e Cadutissimo.
-- Mostrissimi: a fine turno, con una creatura sull'Altare e i sacrifici scritti sulla carta (Artefatto compreso, che passa al Mostrissimo); nascono sull'Altare o sul proprio Tempio.
+- Mostrissimi: a fine turno, con una creatura sull'Altare e i sacrifici scritti sulla carta (anche chi porta l'Artefatto, che torna in mano); nascono sull'Altare o sul proprio Tempio.
 - Teletrasporto automatico, con uscita a caso.
 - Spenti, in attesa di nuove regole: carte, buste iniziali, eventi e tessere evento.
 
@@ -51,6 +51,7 @@ Sito statico (HTML, CSS, JavaScript), senza compilazione.
 | `js/attacco.js` | niente attacco passando da caselle inesplorate |
 | `js/mostrissimi.js` | Mostrissimo di prova ed evento sull'Altare |
 | `js/teletrasporto.js` | teletrasporto automatico |
+| `js/muovi.js` | "Muovi" spento se la creatura non può muoversi |
 | `worker/anti-pausa.js` | evita che il database vada in pausa |
 
 ## Documenti
