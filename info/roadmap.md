@@ -1,6 +1,6 @@
 # Roadmap – Battle for Penumbra
 
-Aggiornato: 31 dicembre 2026 (versione 2.2.0)
+Aggiornato: 31 dicembre 2026 (versione 2.3.0)
 
 ## 2.0 – la base
 - Mappa esagonale, nebbia di guerra, esplorazione separata per giocatore.
@@ -22,12 +22,16 @@ Aggiornato: 31 dicembre 2026 (versione 2.2.0)
 
 ## 2.2.0
 - Creature al massimo 6/6.
-- Mostrissimo di prova (Colosso di Sabbia, 5/5): serve una creatura sull'Altare e 5 sacrifici, quella compresa; l'Artefatto non si sacrifica.
+- Mostrissimo di prova (Colosso di Sabbia, 5/5): serve una creatura sull'Altare e 5 sacrifici, quella compresa.
 - Tessere evento tolte dalla mappa (restano Portali e Circoli).
+
+## 2.3.0
+- Teletrasporto automatico: esce da sé in una casella a caso accanto a un altro portale.
+- Mostrissimi con l'evento sull'Altare a fine turno: domanda, scelta, sacrifici, evocazione sull'Altare o sul proprio Tempio.
+- Si può sacrificare chi porta l'Artefatto: l'Artefatto passa al Mostrissimo.
 
 ## Da fare
 1. Partite di prova, anche con persone nuove: durata, fine partita, dubbi.
 2. Ridisegnare le carte, poche alla volta.
 3. Ridisegnare gli eventi delle caselle.
-4. Dare alla mappa lo spazio vuoto sul telefono.
-5. Integrare i moduli nel motore quando le regole saranno stabili.
+4. Integrare i moduli nel motore quando le regole saranno stabili.

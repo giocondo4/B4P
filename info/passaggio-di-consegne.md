@@ -1,4 +1,4 @@
-# Passaggio di consegne – Battle for Penumbra 2.2
+# Passaggio di consegne – Battle for Penumbra 2.3
 
 31 dicembre 2026
 
@@ -13,7 +13,7 @@
 - File consegnati in una cartella con data e ora di creazione.
 
 ## Stato
-Online la **2.2.0** (`main`), pubblicata il 31 dicembre 2026 (dettagli in `info/roadmap.md`). Copia della 2.0 nel ramo `versione-2.0`: non modificarlo.
+Online la **2.3.0** (`main`), pubblicata il 31 dicembre 2026 (dettagli in `info/roadmap.md`). Copia della 2.0 nel ramo `versione-2.0`: non modificarlo.
 La 2.0 è la base da cui "iniziare a costruire veramente".
 
 ## Dove stanno le cose
@@ -21,14 +21,14 @@ La 2.0 è la base da cui "iniziare a costruire veramente".
 - Struttura dei file: `readme.md`.
 
 ## Come provare
-- Simulazioni in Node caricando `data, game, danni, ia, regole-spente, esplorazione, regole-nuove, attacco, mostrissimi`; browser con Playwright su un server locale.
+- Simulazioni in Node caricando `data, game, danni, ia, regole-spente, esplorazione, regole-nuove, attacco, mostrissimi, teletrasporto`; browser con Playwright su un server locale.
 - Gli script di prova restano nella vecchia chat: vanno ricreati.
 - Il sito vero non è raggiungibile dall'ambiente di prova: la pubblicazione si controlla dalle distribuzioni di Cloudflare.
 
 ## Cose da sapere
 - `git push` dal computer di prova non funziona: si usa il connettore, poi si confronta con `git diff`.
 - `js/app.js` ha ancora la costante `051`: la versione vera è `PENUMBRA_VERSIONE` in `js/config.js`.
-- Nelle simulazioni tra sole IA le partite restano lunghe: con 4 Templi attivi ne finiscono circa 3 su 10 entro 100 giri.
+- Nelle simulazioni tra sole IA le partite restano lunghe: con 4 Templi attivi ne finiscono circa 1 su 10 entro 100 giri.
 - Con finestra bassa il PC usa l'impaginazione da telefono.
 - I rami `grafica` e `anteprima` non si usano.
 

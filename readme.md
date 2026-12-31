@@ -1,4 +1,4 @@
-# Battle for Penumbra 2.2
+# Battle for Penumbra 2.3
 
 Gioco di strategia a turni nel browser, su mappa esagonale: 1 giocatore contro 3 Templi (IA o Caduti).
 Online: https://b4p.battle4pen.workers.dev
@@ -10,7 +10,8 @@ Online: https://b4p.battle4pen.workers.dev
 - Attacco: si tocca il nemico; la creatura lo raggiunge e colpisce, ma non passando da caselle inesplorate.
 - Ognuno ha le proprie caselle esplorate; finire il movimento in una casella nuova ferma la creatura.
 - Unica creatura evocabile: lo Spirito del Tempio (vita = numero del giro, attacco = giro - 1, massimo 6/6). Restano Artefatto, Portali, Caduti e Cadutissimo.
-- Mostrissimi: una creatura sull'Altare e i sacrifici scritti sulla carta.
+- Mostrissimi: a fine turno, con una creatura sull'Altare e i sacrifici scritti sulla carta (Artefatto compreso, che passa al Mostrissimo); nascono sull'Altare o sul proprio Tempio.
+- Teletrasporto automatico, con uscita a caso.
 - Spenti, in attesa di nuove regole: carte, buste iniziali, eventi e tessere evento.
 
 ## Mappa
@@ -48,7 +49,8 @@ Sito statico (HTML, CSS, JavaScript), senza compilazione.
 | `js/interfaccia.js` | avvisi e impaginazione su telefono |
 | `js/regole-nuove.js` | regole 2.1 (Spirito, mana), tasto d'inizio, copia del log |
 | `js/attacco.js` | niente attacco passando da caselle inesplorate |
-| `js/mostrissimi.js` | Mostrissimo di prova ed evocazione |
+| `js/mostrissimi.js` | Mostrissimo di prova ed evento sull'Altare |
+| `js/teletrasporto.js` | teletrasporto automatico |
 | `worker/anti-pausa.js` | evita che il database vada in pausa |
 
 ## Documenti

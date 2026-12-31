@@ -11,8 +11,8 @@
     ["Combattere", "Per attaccare tocca un nemico: la creatura lo raggiunge e lo colpisce, se il mana basta. Il primo passo (o l’attacco da accanto) del turno è gratis, poi si paga mana. Il nemico perde vita pari al tuo attacco: se sopravvive contrattacca, se muore prendi il suo posto. Dopo l’attacco la creatura è avvizzita."],
     ["Nebbia di guerra", "Vedi fino a 2 caselle di distanza dalle tue creature e dal tuo Tempio. Il resto è nero, anche se ci sei già stato."],
     ["Esplorare", "Una casella è <b>esplorata</b> quando una tua creatura ci finisce il turno. Ognuno ha le sue: quelle degli avversari non valgono per te. Le caselle in vista ma non esplorate mostrano un “?”."],
-    ["Portali", "Se finisci il turno su un portale, la creatura viene spostata a un altro portale e deve fare un passo."],
-    ["Mostrissimi", "Porta una tua creatura sull’Altare, tocca <b>Evoca</b> sulla carta e scegli le altre creature da sacrificare: il numero è scritto sulla carta. Chi porta l’Artefatto non si può sacrificare. Il Mostrissimo nasce sull’Altare e si muove dal turno dopo. Uno solo per turno."],
+    ["Portali", "Se finisci il turno su un portale, la creatura passa subito a un altro portale ed esce in una casella accanto, scelta a caso."],
+    ["Mostrissimi", "Se finisci il turno con una tua creatura sull’Altare e hai abbastanza creature, puoi fare l’<b>evento sull’Altare</b>: scegli il Mostrissimo, sacrifica le creature indicate sulla carta (quella sull’Altare compresa) ed evocalo sull’Altare o sul tuo Tempio. Se sacrifichi chi porta l’Artefatto, l’Artefatto passa al Mostrissimo."],
     ["I Caduti", "Se vedono una creatura entro 2 caselle la inseguono e la attaccano, altrimenti vagano a caso. Fanno un solo passo per volta."],
     ["Il Cadutissimo", "Se un Caduto sta sull’Altare al centro (o su un Circolo Rituale scoperto) e tutte le caselle intorno sono occupate da Caduti, tutti i Caduti spariscono e nasce una creatura potentissima, visibile a tutti."]
   ];
