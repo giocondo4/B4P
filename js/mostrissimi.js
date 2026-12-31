@@ -1,4 +1,4 @@
-// Mostrissimi 2.2: una carta di prova sempre disponibile.
+// Mostrissimi: cinque carte, tre a caso nel mercato.
 // Evento sull'Altare a fine turno: serve una propria creatura sull'Altare e i sacrifici scritti sulla carta
 // (quella compresa). Si può sacrificare anche chi porta l'Artefatto: l'Artefatto torna in mano (costa 3 di più).
 // Il Mostrissimo nasce sull'Altare o sul proprio Tempio. Stesse regole per giocatore e IA.
@@ -6,10 +6,16 @@
   "use strict";
   if (typeof GameState === "undefined" || typeof MOSTRISSIMI === "undefined") return;
   var P = GameState.prototype;
-  var CARTA = { id: "ms_prova", name: "Colosso di Sabbia", type: "mostrissimo", color: "yellow", cost: 0,
-    sacrifice: 5, atk: 5, hp: 5, effectId: null,
-    effect: "Come si evoca: finisci il turno con una tua creatura sull'Altare e almeno 5 creature, poi accetta l'evento sull'Altare. Sacrifica 5 creature (quella sull'Altare compresa): il Colosso nasce sull'Altare o sul tuo Tempio. Se sacrifichi chi porta l'Artefatto, la corona torna in mano e costa 3 mana in più." };
-  MOSTRISSIMI.splice(0, MOSTRISSIMI.length, CARTA);
+  // Cinque Mostrissimi: costo in sacrifici da 1 a 5, con attacco e vita uguali al costo.
+  // Il mercato ne mostra 3 a caso; quello evocato lascia il posto a uno degli altri.
+  var CARTE = ["Scarabeo d'Ossa", "Sciacallo d'Ombra", "Coccodrillo del Nilo", "Sfinge di Pietra", "Colosso di Sabbia"].map(function (nome, i) {
+    var n = i + 1;
+    return { id: "ms_" + n, name: nome, type: "mostrissimo", color: "yellow", cost: 0, sacrifice: n, atk: n, hp: n, effectId: null,
+      effect: "Come si evoca: finisci il turno con una tua creatura sull'Altare e accetta l'evento. Sacrifica " +
+        (n === 1 ? "1 creatura (quella sull'Altare)" : n + " creature (quella sull'Altare compresa)") +
+        ": nasce sull'Altare o sul tuo Tempio. Se sacrifichi chi porta l'Artefatto, la corona torna in mano e costa 3 mana in più." };
+  });
+  MOSTRISSIMI.splice.apply(MOSTRISSIMI, [0, MOSTRISSIMI.length].concat(CARTE));
 
   var creatura = function (u) { return u.type === "mostro" || u.type === "mostrissimo" || u.id === "token_free"; };
   var sue = function (e) { return e.field.filter(creatura); };
@@ -32,6 +38,8 @@
     var unit = Object.assign({}, m, { instanceId: m.id + "_" + e.id + "_" + g.turnNumber + "_" + Math.random().toString(36).slice(2, 6),
       q: dove[0], r: dove[1], currentHp: m.hp, shields: 0, ownerId: e.id, permanentAtkBonus: 0, movedThisTurn: false, isWithered: true });
     e.field.push(unit);
+    var posto = g.mostrissimiPool.indexOf(m);
+    if (posto >= 0) g._refillMostrissimo(posto);
     g._revealAround(e, unit.q, unit.r, 2);
     g.addLog(e.name + " evoca " + m.name + (dove[0] === 0 && dove[1] === 0 ? " sull'Altare!" : " sul proprio Tempio!"), true);
     if (g._checkCadutissimoSites) g._checkCadutissimoSites();
@@ -87,7 +95,7 @@
     g.selectedCard = null; g.selectedUnit = null; g.moveMode = false; g.playMode = false; g.attachMode = false;
     g.sacrificeMode = true; g.sacrificeCard = m; g.sacrificeNeeded = m.sacrifice;
     g.sacrifici = [sullAltare(e)]; g.sacrificeCount = 1;
-    g.addLog("Evocazione " + m.name + ": tocca altre " + (m.sacrifice - 1) + " creature da sacrificare.");
+    if (m.sacrifice > 1) g.addLog("Evocazione " + m.name + ": tocca altre " + (m.sacrifice - 1) + " creature da sacrificare.");
     aggiorna();
     if (g.sacrificeCount >= m.sacrifice) dove(g, e, m);
   }
@@ -153,7 +161,7 @@
 
   // ---------- IA ----------
   function evocaIA(g, e) {
-    g.mostrissimiPool.some(function (m) {
+    g.mostrissimiPool.slice().sort(function (a, b) { return b.sacrifice - a.sacrifice; }).some(function (m) {
       if (!possibile(e, m)) return false;
       var alt = sullAltare(e), art = e.artifactAttachedTo;
       // prima le più deboli; chi porta l'Artefatto solo se serve
@@ -161,6 +169,8 @@
         return (a.instanceId === art) - (b.instanceId === art) || (a.atk + a.currentHp) - (b.atk + b.currentHp);
       });
       var vittime = [alt].concat(altre.slice(0, m.sacrifice - 1));
+      // i più piccoli solo se non perde creature più forti di quella che nasce
+      if (m.sacrifice < 3 && vittime.some(function (u) { return u.atk + u.currentHp > m.atk + m.hp; })) return false;
       var corona = porta(e, vittime);
       // sacrifica la corona solo se poi può rimetterla
       if (corona && e.mana < nuovoCosto(e)) return false;
@@ -170,7 +180,7 @@
     });
   }
   function versoAltare(g, e) {
-    var serve = Math.min.apply(null, g.mostrissimiPool.map(function (m) { return m.sacrifice; }));
+    var serve = Math.min.apply(null, g.mostrissimiPool.map(function (m) { return m.sacrifice; }).filter(function (n) { return n >= 3; }).concat(5));
     if (g.phase !== "playing" || g.getUnitAt(0, 0) || sue(e).length < serve) return;
     sue(e).some(function (u) {
       if (u.instanceId === e.artifactAttachedTo || u.isWithered || !g.getReachableCells(u, e).cells.has("0,0")) return false;
@@ -189,11 +199,12 @@
     return r;
   };
 
-  // Salvataggi vecchi: la carta di prova e creature al massimo 6/6
+  // Salvataggi vecchi: mercato nuovo e creature al massimo 6/6
   var carica = GameState.fromSaveData;
   GameState.fromSaveData = function (data) {
     var g = carica.apply(this, arguments);
-    g.mostrissimiPool = [Object.assign({ instanceId: CARTA.id + "_pool" }, CARTA)];
+    var valido = g.mostrissimiPool.length === 3 && g.mostrissimiPool.every(function (m) { return CARTE.some(function (c) { return c.id === m.id; }); });
+    if (!valido) { g.mostrissimiPool = []; g._initMostrissimiPool(); }
     g.entities.forEach(function (e) {
       e.field.forEach(function (u) {
         if (u.atk > 6) u.atk = 6;

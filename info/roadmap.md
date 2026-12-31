@@ -1,6 +1,6 @@
 # Roadmap – Battle for Penumbra
 
-Aggiornato: 31 dicembre 2026 (versione 2.3.2)
+Aggiornato: 31 dicembre 2026 (versione 2.4.0)
 
 ## 2.0 – la base
 - Mappa esagonale, nebbia di guerra, esplorazione separata per giocatore.
@@ -35,7 +35,10 @@ Aggiornato: 31 dicembre 2026 (versione 2.3.2)
 - "Muovi" è spento se la creatura non può muoversi (già mossa e senza mana).
 
 ## 2.3.2
-- Sull'Altare con meno di 5 creature il gioco spiega perché non si può evocare.
+- Sull'Altare con troppe poche creature il gioco spiega perché non si può evocare.
+
+## 2.4.0
+- Cinque Mostrissimi (sacrifici 1-5, attacco e vita uguali al costo); il mercato ne mostra 3 a caso.
 
 ## Da fare
 1. Partite di prova, anche con persone nuove: durata, fine partita, dubbi.
