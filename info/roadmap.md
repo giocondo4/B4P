@@ -1,6 +1,6 @@
 # Roadmap – Battle for Penumbra
 
-Aggiornato: 31 dicembre 2026 (versione 2.1.1)
+Aggiornato: 31 dicembre 2026 (versione 2.2.0)
 
 ## 2.0 – la base
 - Mappa esagonale, nebbia di guerra, esplorazione separata per giocatore.
@@ -19,6 +19,11 @@ Aggiornato: 31 dicembre 2026 (versione 2.1.1)
 
 ## 2.1.1
 - Niente attacco passando da una casella inesplorata (giocatore e IA).
+
+## 2.2.0
+- Creature al massimo 6/6.
+- Mostrissimo di prova (Colosso di Sabbia, 5/5): serve una creatura sull'Altare e 5 sacrifici, quella compresa; l'Artefatto non si sacrifica.
+- Tessere evento tolte dalla mappa (restano Portali e Circoli).
 
 ## Da fare
 1. Partite di prova, anche con persone nuove: durata, fine partita, dubbi.

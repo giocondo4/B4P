@@ -19,11 +19,11 @@
     get: function () { return Math.max.apply(null, [1].concat(this.entities.map(function (e) { return e.turni || 0; }))); }
   });
 
-  // ---------- Spirito del Tempio: vita = giro, attacco = giro - 1 ----------
+  // ---------- Spirito del Tempio: vita = giro, attacco = giro - 1, al massimo 6/6 ----------
   var nasce = P._spawnFreeToken;
   P._spawnFreeToken = function (entity) {
-    FREE_TOKEN.atk = this.giro - 1;
-    FREE_TOKEN.hp = this.giro;
+    FREE_TOKEN.atk = Math.min(6, this.giro - 1);
+    FREE_TOKEN.hp = Math.min(6, this.giro);
     return nasce.call(this, entity);
   };
   var chiedi = window.onTempleSpiritPrompt;
@@ -96,7 +96,7 @@
     // Prima riga vista: si parte da quello che la partita ha già (partita ripresa)
     if (!m.righe) m.righe = this.log.map(function (l) { return l.msg; });
     if (typeof msg === "string" && msg.indexOf("riceve Spirito del Tempio (1/1)") >= 0)
-      msg = msg.replace("(1/1)", "(" + (this.giro - 1) + "/" + this.giro + ")");
+      msg = msg.replace("(1/1)", "(" + FREE_TOKEN.atk + "/" + FREE_TOKEN.hp + ")");
     var r = aggiungi.call(this, msg, important);
     var ultima = this.log[this.log.length - 1];
     if (ultima) m.righe.push(ultima.msg);

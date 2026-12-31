@@ -1,4 +1,4 @@
-# Battle for Penumbra 2.1
+# Battle for Penumbra 2.2
 
 Gioco di strategia a turni nel browser, su mappa esagonale: 1 giocatore contro 3 Templi (IA o Caduti).
 Online: https://b4p.battle4pen.workers.dev
@@ -9,8 +9,9 @@ Online: https://b4p.battle4pen.workers.dev
 - Ci si muove solo nelle caselle visibili (2 caselle dalle proprie creature e dal proprio Tempio).
 - Attacco: si tocca il nemico; la creatura lo raggiunge e colpisce, ma non passando da caselle inesplorate.
 - Ognuno ha le proprie caselle esplorate; finire il movimento in una casella nuova ferma la creatura.
-- Unica creatura evocabile: lo Spirito del Tempio (vita = numero del giro, attacco = giro - 1). Restano Artefatto, Portali, Caduti e Cadutissimo.
-- Spenti, in attesa di nuove regole: carte, buste iniziali, eventi delle caselle.
+- Unica creatura evocabile: lo Spirito del Tempio (vita = numero del giro, attacco = giro - 1, massimo 6/6). Restano Artefatto, Portali, Caduti e Cadutissimo.
+- Mostrissimi: una creatura sull'Altare e i sacrifici scritti sulla carta.
+- Spenti, in attesa di nuove regole: carte, buste iniziali, eventi e tessere evento.
 
 ## Mappa
 - Templi fissi: Cielo (-6,4), Luna (-2,-4), Guerra (2,4), Acqua (6,-4). Altare al centro (0,0).
@@ -42,11 +43,12 @@ Sito statico (HTML, CSS, JavaScript), senza compilazione.
 | `js/danni.js` | correzioni ai danni |
 | `js/ia.js` | intelligenza artificiale (tabella punti in cima) |
 | `js/effetti.js`, `js/codex.js` | animazioni e suoni, regole in gioco |
-| `js/regole-spente.js` | spegne carte, buste ed eventi |
+| `js/regole-spente.js` | spegne carte, buste, eventi e tessere evento |
 | `js/esplorazione.js` | esplorazione per giocatore, movimento solo dove si vede |
 | `js/interfaccia.js` | avvisi e impaginazione su telefono |
 | `js/regole-nuove.js` | regole 2.1 (Spirito, mana), tasto d'inizio, copia del log |
 | `js/attacco.js` | niente attacco passando da caselle inesplorate |
+| `js/mostrissimi.js` | Mostrissimo di prova ed evocazione |
 | `worker/anti-pausa.js` | evita che il database vada in pausa |
 
 ## Documenti
