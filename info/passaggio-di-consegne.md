@@ -1,6 +1,6 @@
-# Passaggio di consegne – Battle for Penumbra 2.3
+# Passaggio di consegne – Battle for Penumbra 2.5
 
-31 dicembre 2026
+1 gennaio 2027
 
 ## Chi e come
 - Francesco non sa programmare: mai chiedergli modifiche a mano; i push li fa Claude con il connettore GitHub.
@@ -13,26 +13,20 @@
 - File consegnati in una cartella con data e ora di creazione.
 
 ## Stato
-Online la **2.3.1** (`main`), pubblicata il 31 dicembre 2026 (dettagli in `info/roadmap.md`). Copia della 2.0 nel ramo `versione-2.0`: non modificarlo.
-La 2.0 è la base da cui "iniziare a costruire veramente".
+Online la **2.5.0** (`main`). È la nuova base: copia nel ramo `versione-2.5`, da non modificare. Nessun lavoro in sospeso.
 
 ## Dove stanno le cose
 - GitHub `giocondo4/B4P`. Cloudflare Workers `b4p` (pubblica a ogni push su `main`). Supabase `hvkrelczhrntnvxksiee`.
-- Struttura dei file: `readme.md`.
+- Regole e struttura dei file: `readme.md`.
 
 ## Come provare
-- Simulazioni in Node caricando `data, game, danni, ia, regole-spente, esplorazione, regole-nuove, attacco, mostrissimi, teletrasporto, muovi`; browser con Playwright su un server locale.
-- Gli script di prova restano nella vecchia chat: vanno ricreati.
+- Simulazioni in Node caricando `data, game, danni, ia, esplorazione, regole`; browser con Playwright su un server locale.
+- Gli script di prova vanno ricreati in ogni chat.
 - Il sito vero non è raggiungibile dall'ambiente di prova: la pubblicazione si controlla dalle distribuzioni di Cloudflare.
 
 ## Cose da sapere
 - `git push` dal computer di prova non funziona: si usa il connettore, poi si confronta con `git diff`.
 - `js/app.js` ha ancora la costante `051`: la versione vera è `PENUMBRA_VERSIONE` in `js/config.js`.
-- Nelle simulazioni tra sole IA le partite restano lunghe: con 4 Templi attivi ne finiscono circa 4 su 10 entro 100 giri.
+- Nelle simulazioni tra sole IA molte partite restano lunghe (oltre 100 giri).
 - Con finestra bassa il PC usa l'impaginazione da telefono.
-- I rami `grafica` e `anteprima` non si usano.
-
-## Prossimi temi
-1. Partite di prova: durano il giusto? si arriva a una fine?
-2. Nuove carte.
-3. Nuovi eventi delle caselle.
+- I rami `grafica`, `anteprima` e `versione-2.0` sono vecchi e non si usano.
