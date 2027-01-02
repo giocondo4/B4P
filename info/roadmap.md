@@ -1,6 +1,6 @@
 # Roadmap – Battle for Penumbra
 
-Aggiornato: 1 gennaio 2027 (versione 2.7.0)
+Aggiornato: 2 gennaio 2027 (versione 2.8.0)
 
 ## Base
 La 2.5.0 è la base (ramo `versione-2.5`).
@@ -15,5 +15,9 @@ La 2.5.0 è la base (ramo `versione-2.5`).
 - Elenco unico degli eventi in `js/eventi.js` (CATALOGO): mappa, pagina "Eventi" del Codex e scelta dell'IA partono da lì. Ogni nuovo evento va aggiunto solo lì; se non cambia attacco o vita, serve insegnare all'IA quanto vale.
 - L'IA sceglie le caselle guardando gli eventi che conosce.
 
+## 2.8.0
+- Legenda sotto la mappa, richiudibile, con il Teletrasporto.
+- Finestre uniformi (`js/finestre.js`); tutti gli "Ho capito" rispettano "Auto-ho-capito".
+
 ## Da fare
-- Decidere la ricompensa vera delle sfide.
+- Francesco non vuole le sfide: propone Cassa Maledetta, Risonanza dell'Artefatto, Riflesso del Cadutissimo, Offerta Dimenticata, Trappola del Custode. Da chiarire prima di costruire.

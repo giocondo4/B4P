@@ -24,7 +24,10 @@
         }
         u.currentHp -= 1;
         return "Sfida " + f + " fallita: " + u.name + " perde 1 vita" + (u.currentHp <= 0 ? " e muore." : ".");
-      } }
+      } },
+    // Il portale non viene sorteggiato (peso 0): ce ne sono 3 fissi sulla mappa
+    { id: "t", nome: "Teletrasporto", peso: 0, colore: "#4DD0E1", simbolo: "🌀", quante: "3 portali sulla mappa",
+      testo: "Se finisci il turno sul portale, passi a un altro portale ed esci in una casella accanto a caso." }
   ];
   // In mappa: la lettera dell'evento, oppure un numero (la forza di una sfida)
   var voce = function (t) {
@@ -45,17 +48,15 @@
   }
 
   function scatta(g, e) {
-    var ev = eventi(g), notizie = [];
+    var ev = eventi(g);
     e.field.slice().forEach(function (u) {
       var k = u.q + "," + u.r, t = ev[k], v = t && voce(t);
       if (!v || !v.applica) return;
       ev[k] = "n";
       var testo = v.applica(u, t);
       if (u.currentHp <= 0) g._destroyUnit(u);
-      g.addLog(e.name + " — " + testo);
-      notizie.push(testo);
+      g.addLog(e.name + " — " + testo); // il gioco la mostra anche in finestra
     });
-    if (e.isHuman && notizie.length) avviso(notizie.join("<br>"));
   }
 
   // Quanto conviene all'IA finire in una casella. Conosce solo gli eventi che ha accanto o che ha esplorato.
@@ -69,16 +70,6 @@
     if (c.currentHp <= 0) return porta ? -140 : -30 - 4 * ((u.atk || 0) + u.currentHp);
     return ((c.atk || 0) - (u.atk || 0)) * 5 + (c.currentHp - u.currentHp) * (porta ? 8 : 5);
   };
-
-  function avviso(testo) {
-    if (!document.body) return;
-    var o = document.createElement("div");
-    o.style.cssText = "position:fixed;inset:0;z-index:6400;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;padding:20px";
-    o.innerHTML = '<div style="max-width:380px;background:#1b1424;border:2px solid #9a7a2e;border-radius:14px;padding:18px;text-align:center;color:#eadfc0;line-height:1.6">' +
-      testo + '<button type="button" class="btn" style="width:100%;margin-top:12px">Ho capito</button></div>';
-    o.querySelector("button").onclick = function () { o.remove(); };
-    document.body.appendChild(o);
-  }
 
   var fine = P.endTurn;
   P.endTurn = function () {
@@ -111,7 +102,7 @@
       box.querySelector(".cx-pagina").innerHTML = "<h4>Eventi delle caselle</h4><p>Li vedi dalle caselle accanto; scattano a fine turno, una volta sola.</p>" +
         CATALOGO.map(function (v) {
           return '<h4><span style="color:' + v.colore + '">●</span> ' + v.nome + " " + v.simbolo + "</h4><p>" + v.testo +
-            " <i>(" + Math.round(100 * v.peso / totale) + " caselle su 100)</i></p>";
+            " <i>(" + (v.quante || Math.round(100 * v.peso / totale) + " caselle su 100") + ")</i></p>";
         }).join("");
     };
     box.querySelector(".cx-testa").insertBefore(b, box.querySelector(".cx-chiudi"));
@@ -122,15 +113,36 @@
 
   // ---------- Mappa: simboli e legenda ----------
   if (typeof MapRenderer === "undefined") return;
+  // La legenda sta sotto la mappa, non sopra: chiusa finché non la apri
+  var CHIAVE = "bfp_legenda";
+  function chiusa() { try { return localStorage.getItem(CHIAVE) !== "si"; } catch (e) { return true; } }
+  function riempi(d) {
+    var no = chiusa();
+    d.innerHTML = '<button type="button" style="background:none;border:0;color:#f2cf6b;font:700 11px Cinzel,serif;padding:2px 4px;cursor:pointer">Legenda ' + (no ? "▸" : "▾") + "</button>" +
+      (no ? "" : CATALOGO.map(function (v) {
+        var segno = v.id === "s" ? "n°" : v.simbolo;
+        return '<span style="margin-left:8px;white-space:nowrap"><span style="color:' + v.colore + '">●</span> ' + (segno ? segno + " " : "") + v.nome + "</span> ";
+      }).join(""));
+    d.querySelector("button").onclick = function () {
+      try { localStorage.setItem(CHIAVE, no ? "si" : "no"); } catch (e) { /* non salvata */ }
+      riempi(d);
+    };
+  }
   function legenda(m) {
-    var box = m.canvas && m.canvas.parentElement;
-    if (!box || document.getElementById("legenda-eventi")) return;
-    if (getComputedStyle(box).position === "static") box.style.position = "relative";
-    var d = document.createElement("div");
-    d.id = "legenda-eventi";
-    d.style.cssText = "position:absolute;left:6px;top:6px;z-index:2;pointer-events:none;background:rgba(10,8,14,0.85);border:1px solid #9a7a2e;border-radius:8px;padding:4px 8px;font:11px/1.5 Inter,sans-serif;color:#eadfc0";
-    d.innerHTML = '<span style="color:#9e9e9e">●</span> neutro<br><span style="color:#43a047">●</span> bonus ⚔ o ♥<br><span style="color:#e53935">●</span> sfida (forza)';
-    box.appendChild(d);
+    var schermo = m.canvas && m.canvas.closest && m.canvas.closest(".screen");
+    if (!schermo) return;
+    var d = document.getElementById("legenda-eventi");
+    if (!d) {
+      d = document.createElement("div");
+      d.id = "legenda-eventi";
+      d.style.cssText = "position:fixed;z-index:4;box-sizing:border-box;background:rgba(10,8,14,0.9);border:1px solid #9a7a2e;border-radius:8px;padding:2px 6px;font:11px/1.6 Inter,sans-serif;color:#eadfc0";
+      schermo.appendChild(d);
+      riempi(d);
+    }
+    var r = m.canvas.getBoundingClientRect();
+    d.style.left = Math.max(4, r.left) + "px";
+    d.style.maxWidth = Math.max(150, r.width - 8) + "px";
+    d.style.top = Math.min(r.bottom + 4, window.innerHeight - d.offsetHeight - 2) + "px";
   }
   var disegna = MapRenderer.render;
   MapRenderer.render = function () {

@@ -9,11 +9,11 @@ window.PENUMBRA_CONFIG = {
 };
 
 // Versione del gioco (mostrata in alto e nella cronaca)
-window.PENUMBRA_VERSIONE = "v2.7.0";
+window.PENUMBRA_VERSIONE = "v2.8.0";
 
 // Moduli caricati dopo il motore
 window.addEventListener("DOMContentLoaded", function () {
-  ["js/danni.js", "js/ia.js", "js/effetti.js", "js/codex.js", "js/esplorazione.js", "js/interfaccia.js", "js/regole.js", "js/eventi.js"].forEach(function (src) {
+  ["js/danni.js", "js/ia.js", "js/effetti.js", "js/codex.js", "js/esplorazione.js", "js/interfaccia.js", "js/regole.js", "js/eventi.js", "js/finestre.js"].forEach(function (src) {
     var s = document.createElement("script");
     s.src = src;
     s.async = false; // si caricano nell'ordine dell'elenco
