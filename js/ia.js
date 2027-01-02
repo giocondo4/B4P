@@ -117,10 +117,11 @@
           if (hexDistance(u.q, u.r, f.u.q, f.u.r) === 1) proponi(valoreAttacco(ai, u, f, W), u, f.u.q, f.u.r);
         });
         if (mosse.has(u.instanceId) || !g.isCellDiscovered(u.q, u.r, ai)) return;
-        var qui = valorePosizione(ai, u, u.q, u.r, W, fs);
+        var evento = function (q, r) { return g.valoreEvento ? g.valoreEvento(ai, u, q, r) : 0; };
+        var qui = valorePosizione(ai, u, u.q, u.r, W, fs) + evento(u.q, u.r);
         g.getReachableCells(u, ai).cells.forEach(function (info, key) {
           var k = key.split(",").map(Number), nebbia = !g.isCellDiscovered(k[0], k[1], ai);
-          var s = valorePosizione(ai, u, k[0], k[1], W, fs) - qui + (nebbia ? W.esplora : 0) - W.mana * info.cost;
+          var s = valorePosizione(ai, u, k[0], k[1], W, fs) - qui + evento(k[0], k[1]) + (nebbia ? W.esplora : 0) - W.mana * info.cost;
           if (!nebbia && info.cost + 1 <= ai.mana) {
             var a = 0;
             fs.forEach(function (f) { if (hexDistance(k[0], k[1], f.u.q, f.u.r) === 1) a = Math.max(a, valoreAttacco(ai, u, f, W)); });
